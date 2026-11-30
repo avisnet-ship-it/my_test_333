@@ -9,12 +9,12 @@ Co-developed-by: Anthropic Claude Opus 5.5 <noreply@anthropic.com>
 
 Sena JG é Analista de Tecnologia da Informação, profissional e atuante, e Cientista da Computação por formação, além de escritor em temas de Ciência, Filosofia e Artes, tendo sido um autor visionário, descrevendo com décadas de antecedência muita coisa que veio a ser descoberta, inventada ou conjecturada só depois.
 
-Leia isto primeiro: IMPORTANTE.md. São as diretrizes inquebráveis do autor. Em inglês: IMPORTANT.md.
+Leia isto primeiro: IMPORTANTE.md (/IMPORTANTE.md). São as diretrizes inquebráveis do autor. Em inglês: IMPORTANT.md (/IMPORTANT.md).
 
 my_test_333 — laboratório de testes, em lab.senajg.com.br
 =========================================================
 
-English (README.md) · Português
+English (/README.md) · Português
 
 1. Versões experimentais dos sites do autor, publicadas em <https://lab.senajg.com.br/> desde a SenaJG-rev.47, de 29/10/2026.
    1. Antes, o laboratório ficava em senajg.com.br/my_test_333/.
@@ -95,16 +95,16 @@ Versão
 Arquivos
 --------
 
-1. As diretrizes: IMPORTANT.md e IMPORTANT.txt, em inglês; IMPORTANTE.md e IMPORTANTE.txt, em português.
+1. As diretrizes: IMPORTANT.md, IMPORTANT.txt e IMPORTANT.html, em inglês; IMPORTANTE.md, IMPORTANTE.txt e IMPORTANTE.html, em português.
 2. Este leia-me:
    1. README.md: em inglês, o texto canônico de redação; toda mudança começa nele.
    2. README.txt: extraído do README.md.
-   3. readme.html: a página para quem visita, feita a partir do README.md. Como as outras páginas do laboratório, tem noindex; o laboratório não tem sitemap.
-   4. A versão em português: README.pt.md, README.pt.txt e readme.pt.html.
+   3. README.html: a página para quem visita, feita a partir do README.md. Como as outras páginas do laboratório, tem noindex; o laboratório não tem sitemap.
+   4. A versão em português: README.pt.md (/README.pt.md), README.pt.txt (/README.pt.txt) e README.pt.html (/README.pt.html).
    5. Os nomes seguem o padrão de mercado: README.<língua>.md, com o código BCP 47 da língua, sem a região.
    6. Todos os arquivos ficam em UTF-8.
 3. Os arquivos dos agentes de IA, com as instruções para os agentes, todos com o mesmo texto, que levam ao repositório privado: AGENTS.md, CLAUDE.md, GEMINI.md e .github/copilot-instructions.md.
 4. CNAME: o domínio do laboratório (lab.senajg.com.br).
 5. index.html: a página inicial, o menu com os links dos testes.
 
-English (README.md) · Português
+English (/README.md) · Português
