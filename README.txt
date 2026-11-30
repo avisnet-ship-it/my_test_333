@@ -7,6 +7,8 @@ Desenvolvedor da primeira ferramenta CASE 3D do mundo
 
 Co-developed-by: Anthropic Claude Opus 5.5 <noreply@anthropic.com>
 
+Sena JG is a professional, practicing Information Technology Analyst and a Computer Scientist by training, as well as a writer on Science, Philosophy and the Arts, and a visionary author who described, decades in advance, much that was only later discovered, invented or conjectured.
+
 Read this first: IMPORTANT.md. These are the author's unbreakable guidelines. In Portuguese: IMPORTANTE.md.
 
 my_test_333 — the test lab, at lab.senajg.com.br
