@@ -19,6 +19,7 @@ English (/README.md) · Português
 1. Versões experimentais dos sites do autor, publicadas em <https://lab.senajg.com.br/> desde a SenaJG-rev.47, de 29/10/2026.
    1. Antes, o laboratório ficava em senajg.com.br/my_test_333/.
 2. A página inicial do laboratório (index.html) é o menu com os links dos testes.
+   1. No alto, o botão "Leia-me / Read me" abre, na própria página, o painel com os links de todos os metaarquivos (.md, .html e .txt) dos quatro repositórios, por família, e os botões do perfil com as bandeiras das lojas da Amazon (SenaJG-rev.83, pedido do autor de 02/12/2026). O painel é escrito pelo tools/gen_painel_lab.py, do privado.
 3. Cada teste fica numa pasta com uma sigla, no quadro "Os testes", mais abaixo.
 
 O ecossistema SenaJG

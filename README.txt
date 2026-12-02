@@ -19,6 +19,7 @@ English · Português (/LEIAME.md)
 1. Experimental versions of the author's websites, published at <https://lab.senajg.com.br/> since SenaJG-rev.47, of 2026-10-29.
    1. Before that, the lab was at senajg.com.br/my_test_333/.
 2. The lab's home page (index.html) is the menu with the links to the tests.
+   1. At the top, the "Leia-me / Read me" button opens, in the page itself, the panel with the links to every meta file (.md, .html and .txt) of the four repositories, by family, and the profile buttons with the flags of the Amazon stores (SenaJG-rev.83, the author's request of 2026-12-02). The panel is written by the private repository's tools/gen_painel_lab.py.
 3. Each test is in a folder with an abbreviation, in the table "The tests", further below.
 
 The SenaJG ecosystem
