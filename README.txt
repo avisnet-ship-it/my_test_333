@@ -43,6 +43,7 @@ cec/ | Starry Sky in Canvas
 cmp/ | Complete Cosmos: stars + comets + galactic bubbles
 cri/ | O Cristo Cósmico (pt) with stars and comets ×7, without bubbles
 cri-en/ | The Cosmic Christ (en), the same
+rev85/ | Proposal: the metal buttons with a single drawing per page. The 17 pages of the two websites, with the metal of the buttons made in a single 3D drawing (one WebGL context) per page, not one per button: the program is prepared once, and the landscape and the photos go to the graphics card once per style; each button shows its metal in a regular canvas, copied from the shared drawing at every frame. The look is the same as today. Every page has the speed meter of rev78b/ (the result shows after 20 s, with a copy button); with ?metal=hoje in the address, the same page runs today's metal, for comparison
 rev84/ | Proposal: the author's photos and the JGS video. The 17 pages of the two websites, with the miniature of the JGS logo video under the card of *How does The Reality work?* on the home page; the full-size video under the cover on the book's page, and the author's square photo at its end; the round photo at the end of *The Cosmic Christ*; the photo with his wife on *The Barn*, in the passage about the author. Each photo leads to the author's page on Amazon, in the page's language. The video loads last, muted, looping, and does not load for Google's robot
 gh-leiame/ | Test: does GitHub recognize LEIAME.md as a folder's readme? so-leiame/ has only a LEIAME.md, and so-readme/ only a README.md, the control. The answer of GitHub's API on 2026-12-02: no (rev.84)
 rev82b/ | The websites' lists, numbered (proposal): the same 17 pages as rev82/, with only the 17 bulleted lists, on 10 pages, numbered, with the number in the highlight color of each book; the texts and the order do not change, and the one-item lists stay as they were. The guide rev82b/listas/ opens the before and the after of each page.
@@ -91,7 +92,7 @@ How the lab works
 Version
 -------
 
-1. This lab follows version v4.3.1 (SenaJG-rev.81) of the website, of 2026-11-26.
+1. This lab follows version v4.4.0 (SenaJG-rev.85) of the website, of 2026-12-02.
 2. The version process (tags, branches and Releases) is in VERSIONING.md, in the project's private repository, avisnet-ship-it/privado.
 3. The AI agent files here remind the agents to read it before acting.
 
