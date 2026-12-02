@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada — Laboratório de testes</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // Os endereços antigos continuam abrindo: cada um leva ao novo. O GitHub Pages diferencia as maiúsculas das
+    // minúsculas e não tem redirecionamento no servidor (rev.83). Cada par: o endereço antigo e o novo.
+    var ANTIGOS = [
+      ["/readme.html", "/README.html"],
+      ["/readme.pt.html", "/LEIAME.html"],
+      ["/README.pt.html", "/LEIAME.html"],
+      ["/README.pt.md", "/LEIAME.md"],
+      ["/README.pt.txt", "/LEIAME.txt"]
+    ];
+    for (var i = 0; i < ANTIGOS.length; i++) {
+      if (location.pathname === ANTIGOS[i][0]) { location.replace(ANTIGOS[i][1] + location.search + location.hash); break; }
+    }
+  </script>
+  <meta name="theme-color" content="#06061a">
+  <link rel="icon" href="https://senajg.com.br/favicon.ico" sizes="16x16 32x32 48x48">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      color: #eef1f8;
+      background: radial-gradient(ellipse 60% 55% at 15% 10%, rgba(36, 161, 156, 0.30), transparent 70%),
+                  radial-gradient(ellipse 60% 55% at 85% 15%, rgba(200, 0, 90, 0.28), transparent 70%),
+                  #06061a;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+    }
+    h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+    a {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      background: #a9502a;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:focus-visible { outline: 3px solid #f1c03b; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Página não encontrada</h1>
+    <p><a href="/">Ir para o menu do laboratório</a></p>
+    <p><a href="/LEIAME.html">Ler o leia-me do laboratório</a></p>
+  </main>
+</body>
+</html>

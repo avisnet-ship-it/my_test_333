@@ -98,7 +98,7 @@ Os quatro repositórios, na ordem oficial:
    1. `README.md`: em inglês, o texto canônico de redação; toda mudança começa nele.
    2. `README.txt`: extraído do `README.md`.
    3. `README.html`: a página para quem visita, feita a partir do `README.md`. Como as outras páginas do laboratório, tem `noindex`; o laboratório não tem sitemap.
-   4. A versão em português: [`README.pt.md`](/README.pt.md), [`README.pt.txt`](/README.pt.txt) e [`README.pt.html`](/README.pt.html).
+   4. A versão em português: [`LEIAME.md`](/LEIAME.md), [`LEIAME.txt`](/LEIAME.txt) e [`LEIAME.html`](/LEIAME.html).
    5. Os nomes seguem o padrão de mercado: `README.<língua>.md`, com o código BCP 47 da língua, sem a região.
    6. Todos os arquivos ficam em UTF-8.
 3. **Os arquivos dos agentes de IA,** com as instruções para os agentes, todos com o mesmo texto, que levam ao repositório privado: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` e `.github/copilot-instructions.md`.

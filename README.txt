@@ -14,7 +14,7 @@ Read this first: IMPORTANT.md (/IMPORTANT.md). These are the author's unbreakabl
 my_test_333 — the test lab, at lab.senajg.com.br
 ================================================
 
-English · Português (/README.pt.md)
+English · Português (/LEIAME.md)
 
 1. Experimental versions of the author's websites, published at <https://lab.senajg.com.br/> since SenaJG-rev.47, of 2026-10-29.
    1. Before that, the lab was at senajg.com.br/my_test_333/.
@@ -100,11 +100,11 @@ Files
    1. README.md: in English, the canonical text for writing; every change starts here.
    2. README.txt: extracted from README.md.
    3. README.html: the page for visitors, made from README.md. Like the other pages of the lab, it has noindex; the lab has no sitemap.
-   4. The Portuguese version: README.pt.md (/README.pt.md), README.pt.txt (/README.pt.txt) and README.pt.html (/README.pt.html).
+   4. The Portuguese version: LEIAME.md (/LEIAME.md), LEIAME.txt (/LEIAME.txt) and LEIAME.html (/LEIAME.html).
    5. The names follow the market standard: README.<language>.md, with the BCP 47 language code, without the region.
    6. Every file is in UTF-8.
 3. The AI agent files, with the instructions for the agents, all with the same text, pointing to the private repository: AGENTS.md, CLAUDE.md, GEMINI.md and .github/copilot-instructions.md.
 4. CNAME: the lab's domain (lab.senajg.com.br).
 5. index.html: the home page, the menu with the links to the tests.
 
-English · Português (/README.pt.md)
+English · Português (/LEIAME.md)
