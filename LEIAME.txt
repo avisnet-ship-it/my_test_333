@@ -43,6 +43,7 @@ cec/ | Céu Estelar em Canvas
 cmp/ | Cosmos Completo: estrelas + cometas + bolhas galácticas
 cri/ | O Cristo Cósmico (pt) com estrelas e cometas ×7, sem bolhas
 cri-en/ | The Cosmic Christ (en), idem
+gh-leiame/ | Teste: o GitHub reconhece o LEIAME.md como o leia-me de uma pasta? A so-leiame/ tem só um LEIAME.md, e a so-readme/, só um README.md, o controle. A resposta da API do GitHub em 02/12/2026: não (rev.84)
 rev82b/ | As listas dos sites, numeradas (proposta): as mesmas 17 páginas da rev82/, só com as 17 listas com marcador, em 10 páginas, numeradas, com o número na cor de destaque de cada livro; os textos e a ordem não mudam, e as listas de um item só continuam como estavam. O guia rev82b/listas/ abre o antes e o depois de cada página.
 rev82/ | As listas dos sites, como estão hoje: as 17 páginas dos dois sites, iguais às do ar em 26/11/2026, sem nenhuma mudança, e o guia rev82/listas/, com as 12 páginas que têm listas visíveis, o que pode mudar com a regra 16 (listas numeradas).
 rev78b/ | Prévia do metal leve: as 17 páginas dos dois sites, com a paisagem refletida pelos botões lida de uma imagem por estilo (as assets/cena-*.webp, em _novos/), e não calculada na hora; com o medidor da rev77/ (aprovada e publicada na rev.78)
@@ -104,8 +105,9 @@ Arquivos
    4. A versão em português: LEIAME.md (/LEIAME.md), LEIAME.txt (/LEIAME.txt) e LEIAME.html (/LEIAME.html).
    5. Os nomes seguem o padrão de mercado: README.<língua>.md, com o código BCP 47 da língua, sem a região.
    6. Todos os arquivos ficam em UTF-8.
-3. Os arquivos dos agentes de IA, com as instruções para os agentes, todos com o mesmo texto, que levam ao repositório privado: AGENTS.md, CLAUDE.md, GEMINI.md e .github/copilot-instructions.md.
-4. CNAME: o domínio do laboratório (lab.senajg.com.br).
-5. index.html: a página inicial, o menu com os links dos testes.
+3. Os arquivos dos agentes de IA, com as instruções para os agentes, que levam ao repositório privado, cada um com o seu .txt e o seu .html: o AGENTS.md, o principal, e as cópias iguais dele, CLAUDE.md, GEMINI.md e .github/copilot-instructions.md; a continuação, AGENTS.continuation.md; e os espelhos em português, AGENTS-PORTUGUESE.md, CLAUDE-PORTUGUESE.md, GEMINI-PORTUGUESE.md, .github/copilot-instructions-portuguese.md e AGENTS-PORTUGUESE.continuation.md.
+4. O perfil do autor: PROFILE.md (inglês) e PORTFÓLIO-(PROFILE).md (português), cada um com o .txt e o .html, sem indexação, como todas as páginas do laboratório.
+5. CNAME: o domínio do laboratório (lab.senajg.com.br).
+6. index.html: a página inicial, o menu com os links dos testes.
 
 English (/README.md) · Português

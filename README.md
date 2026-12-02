@@ -44,6 +44,7 @@ The four repositories, in the official order:
 | `cmp/` | Complete Cosmos: stars + comets + galactic bubbles |
 | `cri/` | O Cristo Cósmico (pt) with stars and comets ×7, without bubbles |
 | `cri-en/` | The Cosmic Christ (en), the same |
+| `gh-leiame/` | Test: does GitHub recognize `LEIAME.md` as a folder's readme? `so-leiame/` has only a `LEIAME.md`, and `so-readme/` only a `README.md`, the control. The answer of GitHub's API on 2026-12-02: no (rev.84) |
 | `rev82b/` | The websites' lists, numbered (proposal): the same 17 pages as `rev82/`, with only the 17 bulleted lists, on 10 pages, numbered, with the number in the highlight color of each book; the texts and the order do not change, and the one-item lists stay as they were. The guide `rev82b/listas/` opens the before and the after of each page. |
 | `rev82/` | The websites' lists, as they are today: the 17 pages of the two websites, identical to the live ones on 2026-11-26, without any change, and the guide `rev82/listas/`, with the 12 pages that have visible lists, which may change with rule 16 (numbered lists). |
 | `rev78b/` | Preview of the light metal: the 17 pages of the two websites, with the landscape reflected by the buttons read from one image per style (the `assets/cena-*.webp`, in `_novos/`), and not computed on the fly; with the meter of `rev77/` (approved and published in rev.78) |
@@ -102,8 +103,9 @@ The four repositories, in the official order:
    4. The Portuguese version: [`LEIAME.md`](/LEIAME.md), [`LEIAME.txt`](/LEIAME.txt) and [`LEIAME.html`](/LEIAME.html).
    5. The names follow the market standard: `README.<language>.md`, with the BCP 47 language code, without the region.
    6. Every file is in UTF-8.
-3. **The AI agent files,** with the instructions for the agents, all with the same text, pointing to the private repository: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md`.
-4. `CNAME`: the lab's domain (`lab.senajg.com.br`).
-5. `index.html`: the home page, the menu with the links to the tests.
+3. **The AI agent files,** with the instructions for the agents, pointing to the private repository, each one with its `.txt` and its `.html`: `AGENTS.md`, the main one, and its identical copies `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md`; the continuation, `AGENTS.continuation.md`; and the mirrors in Portuguese, `AGENTS-PORTUGUESE.md`, `CLAUDE-PORTUGUESE.md`, `GEMINI-PORTUGUESE.md`, `.github/copilot-instructions-portuguese.md` and `AGENTS-PORTUGUESE.continuation.md`.
+4. **The author's profile:** `PROFILE.md` (English) and `PORTFÓLIO-(PROFILE).md` (Portuguese), each with the `.txt` and the `.html`, without indexing, like every page of the lab.
+5. `CNAME`: the lab's domain (`lab.senajg.com.br`).
+6. `index.html`: the home page, the menu with the links to the tests.
 
 **English** · [Português](/LEIAME.md)
