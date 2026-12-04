@@ -94,8 +94,10 @@
     .lm-chip[aria-expanded="true"] { background: var(--c); color: #12002a; box-shadow: 0 0 16px var(--c); }
     .lm-chip.desligado, .lm-fam[data-fam="leiame"] .lm-chip.desligado { border: 1px dashed var(--c); background: transparent; color: var(--c); opacity: 0.42; box-shadow: none; cursor: default; }
     /* o quadro que abre o arquivo (desde a v4.5.2): moldura de metal em baixo-relevo, amarelada e azulada, com o neon mudando de cor */
-    .lm-visor { grid-column: 1 / -1; display: flex; justify-content: center; margin: 0.9rem 0 0.5rem; }
-    .lm-visor-moldura { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; width: min(100%, max(75vw, 18rem)); height: max(50vh, 18rem); padding: 14px; border-radius: 26px;
+    .lm-visor { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: max(1.6vh, 10px) max(1.6vw, 10px); background: rgba(4, 2, 20, 0); transition: background-color 0.6s ease; }
+    .lm-visor.aberto { background: rgba(4, 2, 20, 0.78); }
+    html.lm-sem-rolagem { overflow: hidden; }
+    .lm-visor-moldura { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; height: 100%; padding: 14px; border-radius: 26px;
       background: linear-gradient(145deg, #f7e9ad 0%, #b8c6dc 20%, #ead37f 42%, #7e9bc7 64%, #f3e1a0 84%, #9db4d8 100%);
       box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.8), inset -3px -3px 6px rgba(18, 28, 60, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.3), 0 14px 34px rgba(0, 0, 0, 0.6);
       clip-path: inset(50% 50% 50% 50% round 26px); opacity: 0; transition: clip-path 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease; }
@@ -130,7 +132,7 @@
     @keyframes lm-surge { from { opacity: 0; transform: translateY(8px) scale(0.98); filter: blur(2px); } }
     @keyframes lm-neon { to { filter: hue-rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) {
-      .lm-painel, .lm-quadro, .lm-seta, .lm-visor-moldura { transition: none; }
+      .lm-painel, .lm-quadro, .lm-seta, .lm-visor, .lm-visor-moldura { transition: none; }
       .lm-botao, .lm-botao::before, .lm-astro, .lm-quadro::before, .lm-quadro::after, .lm.aberto .lm-doc, .lm.aberto .lm-lingua, .lm-visor-moldura::before { animation: none; }
     }
     /* painel:fim */
@@ -432,7 +434,7 @@
               </article>
             </div>
             <p class="lm-nada">Nenhum arquivo com esse nome.</p>
-            <p class="lm-pe">Cada arquivo abre num quadro aqui mesmo: o .md formatado, o .html e o .txt, lidos do próprio site; clicar de novo fecha. Os da pasta .github, que o site não publica, e os do privado ficam sem clique. Nenhum link leva ao GitHub. Bandeiras: flag-icons, licença MIT (assets/flags/LICENSE); o .md formatado: markdown-it 14.1.0, licença MIT (assets/vendor/markdown-it/LICENSE).</p>
+            <p class="lm-pe">Cada arquivo abre num quadro que sai do centro da tela e a cobre: o .md formatado, o .html e o .txt, lidos do próprio site; o ✕, o Esc ou um clique fora da moldura fecham. Os da pasta .github, que o site não publica, e os do privado ficam sem clique. Nenhum link leva ao GitHub. Bandeiras: flag-icons, licença MIT (assets/flags/LICENSE); o .md formatado: markdown-it 14.1.0, licença MIT (assets/vendor/markdown-it/LICENSE).</p>
           </div>
         </div>
       </div>
@@ -592,6 +594,7 @@
         if (!visor) return;
         var v = visor; visor = null;
         if (ativo) { ativo.setAttribute('aria-expanded', 'false'); ativo = null; }
+        document.documentElement.classList.remove('lm-sem-rolagem');
         if (ja || reduz) { v.remove(); return; }
         v.classList.remove('pronto');
         requestAnimationFrame(function () { requestAnimationFrame(function () {
@@ -669,19 +672,21 @@
         if (ativo === chip) { fechaVisor(); return; }   // clicar de novo fecha
         fechaVisor(true);
         var v = visor = document.createElement('div');
-        v.className = 'lm-visor'; v.setAttribute('role', 'region');
+        v.className = 'lm-visor'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
         v.innerHTML = '<div class="lm-visor-moldura"><div class="lm-visor-topo"><span class="lm-visor-nome"></span><span class="lm-visor-tipo"></span>' +
           '<button class="lm-visor-fecha" type="button" aria-label="Fechar o quadro" title="Fechar">✕</button></div><div class="lm-visor-tela"></div></div>';
-        chip.closest('.lm-fam').insertAdjacentElement('afterend', v);
+        document.body.appendChild(v);   // por cima da página, saindo do centro da tela (desde a rev.90)
+        document.documentElement.classList.add('lm-sem-rolagem');
         ativo = chip; chip.setAttribute('aria-expanded', 'true');
         v.querySelector('.lm-visor-fecha').addEventListener('click', function () { fechaVisor(); chip.focus(); });
+        v.addEventListener('click', function (ev) { if (ev.target === v) { fechaVisor(); chip.focus(); } });   // fora da moldura
         v.querySelector('.lm-visor-moldura').addEventListener('transitionend', function (ev) {
           if (ev.propertyName === 'clip-path' && v.classList.contains('aberto')) v.classList.add('pronto');
         });
         mostra(chip.getAttribute('data-url'), chip.getAttribute('data-tipo'), chip.getAttribute('data-nome'));
         if (reduz) v.classList.add('aberto', 'pronto');
         else requestAnimationFrame(function () { requestAnimationFrame(function () { v.classList.add('aberto'); }); });
-        setTimeout(function () { if (visor === v) v.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'nearest' }); }, reduz ? 0 : 150);
+        v.querySelector('.lm-visor-fecha').focus({ preventScroll: true });
       }
       lm.addEventListener('click', function (ev) {
         var c = ev.target.closest('button.lm-chip[data-url]');
