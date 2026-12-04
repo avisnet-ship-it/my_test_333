@@ -125,8 +125,17 @@
     .lm-senha-entra:disabled { opacity: 0.6; cursor: progress; }
     .lm-senha-entra:focus-visible, .lm-senha-ok:focus-visible { outline: 3px solid #8fc9ff; outline-offset: 3px; }
     .lm-senha-erro p { margin: 0 0 0.8rem; font: 700 1.3rem/1.2 Arial, Helvetica, sans-serif; color: #ffb3c1; }
+    .lm-senha-aguarde { margin: 0; font: 700 1.1rem/1.2 Arial, Helvetica, sans-serif; color: #d6ecff; text-shadow: 0 0 10px rgba(120, 190, 255, 0.55); }
     .lm-visor-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem; padding: 0 0.35rem 0.6rem; color: #17203d; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
     .lm-visor-nome { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; font: 700 2.25rem/1.25 ui-monospace, Consolas, monospace; }   /* desde a rev.92, 2,5 vezes o 0,9rem de antes (o autor: "2,5x mais o tamanho dessa fonte nesses títulos") */
+    .lm-visor-fala { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 3.1rem; height: 3.1rem; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6cf, #e6b94a 55%, #8a6414); color: #0d1d44; cursor: pointer; box-shadow: inset -2px -3px 5px rgba(0, 0, 0, 0.45), 0 0 0 3px #0d1d44, 0 0 16px 4px rgba(120, 190, 255, 0.85); }
+    .lm-visor-fala svg { width: 1.9rem; height: 1.9rem; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .lm-visor-fala svg .onda { fill: none; }
+    .lm-visor-fala[hidden] { display: none; }
+    .lm-visor-fala:hover, .lm-visor-fala:focus-visible { outline: none; box-shadow: inset -2px -3px 5px rgba(0, 0, 0, 0.45), 0 0 0 3px #ffffff, 0 0 22px 7px rgba(143, 201, 255, 1); }
+    .lm-visor-fala[aria-pressed="true"] { animation: lm-fala 1s ease-in-out infinite; }
+    .lm-visor-fala:disabled { opacity: 0.35; cursor: default; animation: none; }
+    @keyframes lm-fala { 50% { box-shadow: inset -2px -3px 5px rgba(0, 0, 0, 0.45), 0 0 0 3px #0d1d44, 0 0 30px 12px rgba(143, 201, 255, 1); } }
     .lm-visor-tipo { padding: 0.05rem 0.6rem; border-radius: 999px; background: rgba(23, 32, 61, 0.85); color: #ffe9a8; font: 700 0.75rem/1.6 Arial, Helvetica, sans-serif; text-shadow: none; }
     .lm-visor-fecha { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8d8, #c9a845 60%, #7a6420); color: #17203d; font: 700 1rem/1 Arial, Helvetica, sans-serif; cursor: pointer; box-shadow: inset -1px -2px 3px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.5); }
     .lm-visor-fecha:hover, .lm-visor-fecha:focus-visible { outline: none; box-shadow: 0 0 0 2px #17203d, 0 0 14px #ffe27a; }
@@ -159,6 +168,7 @@
       .lm-painel, .lm-quadro, .lm-seta, .lm-visor-tela, .lm-visor-tela iframe { transition: none; }
       .lm-visor-tela > * { animation: none; }
       .lm-senha-bolas i { animation: none; background: #5f93d4; }
+      .lm-visor-fala[aria-pressed="true"] { animation: none; }
       .lm-botao, .lm-botao::before, .lm-astro, .lm-quadro::before, .lm-quadro::after, .lm.aberto .lm-doc, .lm.aberto .lm-lingua, .lm-visor-neon { animation: none; }
     }
     /* painel:fim */
@@ -643,6 +653,7 @@
       }
       function fechaVisor(ja) {
         if (!visor) return;
+        cala();
         var v = visor, an = v.lmAnim; visor = null;
         if (ativo) { ativo.setAttribute('aria-expanded', 'false'); ativo = null; }
         var feito = false;
@@ -797,6 +808,7 @@
         }
           if (visor !== meu) return;
           tela.className = 'lm-visor-tela ' + tipo;
+          meu.querySelector('.lm-visor-fala').disabled = false;
           if (tipo === 'txt') { var pre = document.createElement('pre'); pre.textContent = texto; tela.replaceChildren(pre); tela.scrollTop = 0; return; }
           if (tipo === 'md') {
             carregaMd(function (erro) {
@@ -844,16 +856,121 @@
           return s.decrypt({ name: 'AES-GCM', iv: dados.slice(0, 12), additionalData: cod.encode(caminho) }, res[0], dados.slice(12));
         }).then(function (claro) { return new TextDecoder().decode(claro); });
       }
+      // o botão de alto-falante (desde a rev.95; o autor, 04/12/2026: "o botão do autofalante grande, pode já estar em todas as
+      // telas que abrem. Uma narração masculina e rápida."): lê o texto do quadro ou, se houver, o trecho selecionado nele, com as
+      // vozes do próprio aparelho (a Web Speech API do navegador: sem servidor e sem custo). A API não diz o gênero da voz (a MDN
+      // lista só default, lang, localService, name e voiceURI); por isso, entre as vozes da língua do texto, o programa escolhe uma
+      // de nome masculino nas tabelas oficiais da Microsoft (as vozes do Windows e do Edge) ou com "Male" no nome, de preferência
+      // uma "Natural"; sem ela, a primeira que não seja feminina pelas mesmas tabelas; sem ela, a primeira da língua. A velocidade
+      // é 1,45 (a MDN: 1 é a normal; "2 is twice as fast"). Clicar de novo, fechar o quadro ou abrir outro arquivo cala a leitura.
+      // O texto vai em pedaços de até umas 220 letras, nas pausas das frases.
+      var fala = window.speechSynthesis || null, vozes = [], falando = null;
+      function leVozes() { vozes = fala ? fala.getVoices() : []; }
+      if (fala) { leVozes(); if (fala.addEventListener) fala.addEventListener('voiceschanged', leVozes); }
+      var MASCULINAS = /\b(?:antonio|daniel|donato|fabio|humberto|julio|nicolau|valerio|macerio|caio|pedro|rafael|andrew|brian|guy|davis|jason|tony|christopher|eric|roger|steffan|brandon|jacob|kai|david|mark|adam|caleb|lewis|derek|dustin|ryan|samuel|tyler|ethan|grant|jasper|cosimo|diego|benigno|calimero|cataldo|gianni|giuseppe|lisandro|rinaldo|alessio|marcello|luca|pablo|alvaro|arnau|dario|elias|saul|tristan|paul|henri|alain|claude|jerome|maurice|yves|remy|lucien|marc|stefan|conrad|bernd|christoph|kasper|killian|klaus|ralf|florian|male)\b/i;
+      var FEMININAS = /\b(?:francisca|maria|thalita|brenda|elza|giovanna|leila|leticia|manuela|yara|luana|ava|emma|jenny|aria|jane|sara|nancy|michelle|monica|ana|amber|ashley|cora|elizabeth|zira|amanda|phoebe|serena|evelyn|olivia|harper|iris|tessa|mila|tiana|elsa|isabella|fabiola|fiamma|imelda|irma|palmira|pierina|rosa|elvira|helena|laura|abril|estrella|irene|laia|lia|triana|vera|ximena|marta|denise|hortence|julie|brigitte|celeste|coralie|eloise|jacqueline|josephine|yvette|vivienne|soleil|katja|hedda|amala|elke|gisela|klarissa|louisa|maja|tanja|seraphina|mia|female)\b/i;
+      function linguaDe(nome, texto) {   // a pasta da tradução, o nome do arquivo ou, nos outros, as palavras do próprio texto
+        var m = /translations\/([a-z]{2})(-[A-Z]{2})?\//.exec(nome);
+        if (m) return m[1] === 'pt' ? 'pt-BR' : m[1];
+        if (/-PORTUGUESE|\.pt-BR\.|LEIAME|SOBRE|IMPORTANTE/.test(nome)) return 'pt-BR';
+        if (/CHI-SONO/.test(nome)) return 'it';
+        var t = ' ' + texto.slice(0, 8000).toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' ';
+        var pt = (t.match(/ (?:que|não|para|com|uma|são|dos|das|pelo|pela|também|você|isso|está)(?= )/g) || []).length;
+        var en = (t.match(/ (?:the|and|of|to|is|with|for|are|this|that|which|from)(?= )/g) || []).length;
+        return en > pt ? 'en-US' : 'pt-BR';
+      }
+      function vozPara(lingua) {
+        if (!vozes.length) leVozes();
+        var base = lingua.slice(0, 2).toLowerCase(), alvo = lingua.toLowerCase();
+        function lingua_(v) { return (v.lang || '').toLowerCase().replace('_', '-'); }
+        var daLingua = vozes.filter(function (v) { return lingua_(v).indexOf(base) === 0; });
+        var exata = daLingua.filter(function (v) { return lingua_(v) === alvo; });
+        var lista = exata.length ? exata : daLingua;
+        var homens = lista.filter(function (v) { return MASCULINAS.test(v.name); });
+        homens.sort(function (a, b) { return /natural/i.test(b.name) - /natural/i.test(a.name); });
+        return homens[0] || lista.filter(function (v) { return !FEMININAS.test(v.name); })[0] || lista[0] || null;
+      }
+      function pedacos(texto) {
+        var frases = texto.replace(/\s+/g, ' ').trim().split(/(?<=[.!?;:])\s+/), saida = [], atual = '';
+        frases.forEach(function (f) {
+          if (atual && (atual + ' ' + f).length > 220) { saida.push(atual); atual = ''; }
+          while (f.length > 220) { var i = f.lastIndexOf(' ', 220); if (i < 60) i = 220; saida.push(f.slice(0, i)); f = f.slice(i).trim(); }
+          atual = atual ? atual + ' ' + f : f;
+        });
+        if (atual) saida.push(atual);
+        return saida.filter(function (s) { return /[\p{L}\p{N}]/u.test(s); });
+      }
+      function cala() {
+        if (fala && falando) { falando = null; fala.cancel(); }
+        document.querySelectorAll('.lm-visor-fala[aria-pressed="true"]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      }
+      function textoDoQuadro(v) {   // o trecho selecionado dentro do quadro, se houver; senão, o texto todo dele
+        var tela = v.querySelector('.lm-visor-tela'), f = tela.querySelector('iframe'), sel = '';
+        try { var s = window.getSelection(); if (s && s.rangeCount && tela.contains(s.anchorNode)) sel = String(s); } catch (x) {}
+        if (!sel.trim() && f) { try { sel = String(f.contentWindow.getSelection() || ''); } catch (x) {} }
+        if (sel.trim()) return sel;
+        if (f) { try { return f.contentDocument.body.innerText; } catch (x) { return ''; } }
+        return tela.innerText;
+      }
+      function preparaFala(v, nome) {
+        var b = v.querySelector('.lm-visor-fala');
+        if (!fala || !window.SpeechSynthesisUtterance) { b.hidden = true; return; }
+        b.addEventListener('mousedown', function (ev) { ev.preventDefault(); });   // o clique não desfaz o trecho selecionado
+        b.addEventListener('click', function () {
+          if (falando) { cala(); return; }
+          var texto = textoDoQuadro(v), lingua = linguaDe(nome, texto), voz = vozPara(lingua), lista = pedacos(texto);
+          if (!lista.length) return;
+          fala.cancel();
+          var meu = falando = {};
+          b.setAttribute('aria-pressed', 'true');
+          lista.forEach(function (pedaco, i) {
+            var u = new SpeechSynthesisUtterance(pedaco);
+            u.lang = voz ? voz.lang : lingua; if (voz) u.voice = voz;
+            u.rate = 1.45;
+            u.onerror = function () { if (falando === meu) { falando = null; fala.cancel(); b.setAttribute('aria-pressed', 'false'); } };
+            if (i === lista.length - 1) u.onend = function () { if (falando === meu) { falando = null; b.setAttribute('aria-pressed', 'false'); } };
+            fala.speak(u);
+          });
+        });
+      }
+      // as tentativas erradas (desde a rev.95; o autor, 04/12/2026: "num caso de senha errada [...] espere 3 segundos para evitar
+      // usuários com loop para quebrar. se errar 5 vezes consecutivas, aguardar 30 segundos para liberar."): a resposta da senha
+      // errada sai 3 segundos depois do Enter, e só depois disso se tenta de novo; na 5.ª errada seguida, a próxima tentativa
+      // espera 30 segundos. A contagem e a hora de liberar ficam guardadas no navegador (localStorage), para que recarregar a
+      // página não zere a espera. É uma barreira da tela: quem copiar os arquivos cifrados não passa por ela.
+      var ERROS = 'lm-senha-erros', LIBERA = 'lm-senha-libera', guardados = {};
+      function le(k) { var v = guardados[k]; try { var g = localStorage.getItem(k); if (g !== null) v = g; } catch (x) {} return Number(v) || 0; }
+      function guarda(k, v) { guardados[k] = v; try { localStorage.setItem(k, String(v)); } catch (x) {} }
+      // o campo da senha é de texto, invisível (cada letra aparece só como bolinha), e não do tipo senha (desde a rev.95; o autor,
+      // 04/12/2026: "impeça os engines dos navegadores de oferecerem salvar senha."): num campo de senha, o navegador oferece
+      // guardá-la mesmo com autocomplete="off" (a MDN: "the browser will still offer to remember this login"); a senha sai do
+      // campo assim que se aperta o Enter
       function pedeSenha(chip) {
         var meu = visor, tela = meu.querySelector('.lm-visor-tela'), caminho = chip.getAttribute('data-privado');
         var tipo = chip.getAttribute('data-tipo'), nome = chip.getAttribute('data-nome'), url = new URL(chip.getAttribute('data-url'), location.href).href;
         tela.className = 'lm-visor-tela senha';
+        meu.querySelector('.lm-visor-fala').disabled = true;
         tela.innerHTML = '<form class="lm-senha" autocomplete="off"><p class="lm-senha-titulo">Password</p>' +
-          '<label class="lm-senha-campo"><input type="password" maxlength="30" autocomplete="off" spellcheck="false" aria-label="Password">' +
+          '<label class="lm-senha-campo"><input type="text" maxlength="30" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Password">' +
           '<span class="lm-senha-bolas" aria-hidden="true"></span></label><button class="lm-senha-entra" type="submit">Enter</button>' +
-          '<div class="lm-senha-erro" role="alert" hidden><p>Invalid password</p><button class="lm-senha-ok" type="button">OK</button></div></form>';
+          '<div class="lm-senha-erro" role="alert" hidden><p class="lm-senha-motivo">Invalid password</p><button class="lm-senha-ok" type="button">OK</button></div>' +
+          '<p class="lm-senha-aguarde" aria-live="polite" hidden></p></form>';
         var form = tela.querySelector('form'), campo = form.querySelector('input'), bolas = form.querySelector('.lm-senha-bolas');
-        var erro = form.querySelector('.lm-senha-erro'), entra = form.querySelector('.lm-senha-entra');
+        var erro = form.querySelector('.lm-senha-erro'), entra = form.querySelector('.lm-senha-entra'), aguarde = form.querySelector('.lm-senha-aguarde');
+        var relogio = null;
+        function conta(fim, depois) {   // "Try again in N s", até a hora de liberar
+          clearInterval(relogio);
+          function passo() {
+            var falta = Math.ceil((fim - Date.now()) / 1000);
+            if (visor !== meu || falta <= 0) {
+              clearInterval(relogio); aguarde.hidden = true;
+              if (visor === meu && depois) depois();
+              return;
+            }
+            aguarde.textContent = 'Try again in ' + falta + ' s'; aguarde.hidden = false;
+          }
+          passo(); relogio = setInterval(passo, 250);
+        }
         campo.addEventListener('input', function () {
           var fase = (document.timeline ? document.timeline.currentTime : performance.now()) % 1000;   // todas no mesmo ponto do fade
           while (bolas.children.length < campo.value.length) { var b = document.createElement('i'); b.style.animationDelay = (-fase) + 'ms'; bolas.appendChild(b); }
@@ -862,16 +979,33 @@
         form.querySelector('.lm-senha-ok').addEventListener('click', function () { fechaVisor(); chip.focus(); });
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
-          if (!campo.value || entra.disabled) return;
+          if (!campo.value || entra.disabled || le(LIBERA) > Date.now()) return;
+          var senha = campo.value, t0 = Date.now();
+          campo.value = '';
           entra.disabled = true; campo.disabled = true;
-          decifra(campo.value, url, caminho).then(function (texto) {
+          decifra(senha, url, caminho).then(function (texto) {
+            guarda(ERROS, 0);
             if (visor === meu) pinta(meu, texto, tipo, nome, 'https://privado.invalid/' + caminho, true);
-          }, function () {
-            if (visor !== meu) return;
-            entra.hidden = true; erro.hidden = false; form.querySelector('.lm-senha-ok').focus({ preventScroll: true });
+          }, function (e) {
+            var errada = !!e && e.name === 'OperationError';   // a etiqueta do AES-GCM não confere: a senha está errada
+            if (errada) {
+              var n = le(ERROS) + 1;
+              guarda(ERROS, n >= 5 ? 0 : n);
+              guarda(LIBERA, t0 + (n >= 5 ? 30000 : 3000));
+            }
+            setTimeout(function () {
+              if (visor !== meu) return;
+              if (!errada) form.querySelector('.lm-senha-motivo').textContent = 'Could not open the file';
+              entra.hidden = true; erro.hidden = false; form.querySelector('.lm-senha-ok').focus({ preventScroll: true });
+              if (le(LIBERA) > Date.now()) conta(le(LIBERA));
+            }, errada ? Math.max(0, t0 + 3000 - Date.now()) : 0);
           });
         });
-        setTimeout(function () { if (visor === meu) campo.focus({ preventScroll: true }); }, 50);
+        var libera = le(LIBERA);
+        if (libera > Date.now()) {   // ainda na espera: o campo fica desligado até a hora de liberar
+          entra.disabled = true; campo.disabled = true;
+          conta(libera, function () { entra.disabled = false; campo.disabled = false; campo.focus({ preventScroll: true }); });
+        } else setTimeout(function () { if (visor === meu) campo.focus({ preventScroll: true }); }, 50);
       }
       function abreArquivo(chip) {
         if (ativo === chip) { fechaVisor(); return; }   // clicar de novo fecha
@@ -879,7 +1013,10 @@
         var v = visor = document.createElement('div');
         v.className = 'lm-visor'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
         v.innerHTML = '<div class="lm-visor-fundo"></div><div class="lm-visor-caixa"><div class="lm-visor-neon"></div>' +
-          '<div class="lm-visor-moldura"><div class="lm-visor-topo"><span class="lm-visor-nome"></span><span class="lm-visor-tipo"></span>' +
+          '<div class="lm-visor-moldura"><div class="lm-visor-topo"><span class="lm-visor-nome"></span>' +
+          '<button class="lm-visor-fala" type="button" aria-pressed="false" aria-label="Ouvir o texto (ou o trecho selecionado)" title="Ouvir o texto (ou o trecho selecionado)">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="onda" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="onda" d="M18.3 5.7a9 9 0 0 1 0 12.6"/></svg></button>' +
+          '<span class="lm-visor-tipo"></span>' +
           '<button class="lm-visor-fecha" type="button" aria-label="Fechar o quadro" title="Fechar">✕</button></div><div class="lm-visor-tela"></div></div>' +
           '<div class="lm-visor-aro" aria-hidden="true"><i class="cima"></i><i class="baixo"></i><i class="esq"></i><i class="dir"></i>' +
           '<i class="ae"></i><i class="ad"></i><i class="be"></i><i class="bd"></i></div></div>';
@@ -890,6 +1027,7 @@
         document.documentElement.classList.add('lm-sem-rolagem');
         ativo = chip; chip.setAttribute('aria-expanded', 'true');
         v.querySelector('.lm-visor-fecha').addEventListener('click', function () { fechaVisor(); chip.focus(); });
+        preparaFala(v, chip.getAttribute('data-nome'));
         v.querySelector('.lm-visor-fundo').addEventListener('click', function () { fechaVisor(); chip.focus(); });   // fora da moldura
         var espera = null;
         if (reduz || !v.animate) v.classList.add('pronto');
