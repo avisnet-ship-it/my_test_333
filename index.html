@@ -93,25 +93,33 @@
     button.lm-chip { -webkit-appearance: none; appearance: none; margin: 0; cursor: pointer; }
     .lm-chip[aria-expanded="true"] { background: var(--c); color: #12002a; box-shadow: 0 0 16px var(--c); }
     .lm-chip.desligado, .lm-fam[data-fam="leiame"] .lm-chip.desligado { border: 1px dashed var(--c); background: transparent; color: var(--c); opacity: 0.42; box-shadow: none; cursor: default; }
-    /* o quadro que abre o arquivo (desde a v4.5.2): moldura de metal em baixo-relevo, amarelada e azulada, com o neon mudando de cor */
-    .lm-visor { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: max(1.6vh, 10px) max(1.6vw, 10px); background: rgba(4, 2, 20, 0); transition: background-color 0.6s ease; }
-    .lm-visor.aberto { background: rgba(4, 2, 20, 0.78); }
-    html.lm-sem-rolagem { overflow: hidden; }
-    .lm-visor-moldura { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; height: 100%; padding: 14px; border-radius: 26px;
-      background: linear-gradient(145deg, #f7e9ad 0%, #b8c6dc 20%, #ead37f 42%, #7e9bc7 64%, #f3e1a0 84%, #9db4d8 100%);
-      box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.8), inset -3px -3px 6px rgba(18, 28, 60, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.3), 0 14px 34px rgba(0, 0, 0, 0.6);
-      clip-path: inset(50% 50% 50% 50% round 26px); opacity: 0; transition: clip-path 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease; }
-    .lm-visor.aberto .lm-visor-moldura { clip-path: inset(-9% -9% -9% -9% round 36px); opacity: 1; }
+    /* o quadro que abre o arquivo (desde a v4.5.2): moldura de metal em baixo-relevo, com o neon mudando de cor. Desde a rev.92
+       (o autor, 04/12/2026): a moldura é côncava, redonda e funda, de ouro por fora, ficando azulada por dentro, desenhada no próprio
+       navegador (o lmMoldura, no script); o quadro explode do centro da tela em 1,5 s com a borda do mesmo tamanho, e só o interior
+       cresce; ao fechar, implode no mesmo 1,5 s, exatamente ao contrário */
+    .lm-visor { position: fixed; inset: 0; z-index: 2147483000; }
+    .lm-visor-fundo { position: absolute; inset: 0; background: rgba(4, 2, 20, 0.78); opacity: 0; }
+    .lm-visor-caixa { position: absolute; inset: max(1.6vh, 10px) max(1.6vw, 10px); }
+    .lm-visor-neon { position: absolute; inset: -5px; border-radius: 35px; pointer-events: none; opacity: 0; box-shadow: 0 0 14px 3px #ff2fb4, 0 0 36px 8px rgba(0, 240, 255, 0.45), 0 14px 34px rgba(0, 0, 0, 0.6); animation: lm-neon 6s linear infinite; will-change: filter, opacity; }
+    .lm-visor-moldura { position: absolute; inset: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 32px 34px 34px; border-radius: 30px; background: #a6bbdf; clip-path: inset(50% 50% round 27px); will-change: clip-path; }
+    .lm-visor-aro { position: absolute; inset: 0; pointer-events: none; }
+    .lm-visor-aro i { position: absolute; display: block; width: 30px; height: 30px; background-size: 100% 100%; will-change: transform; }
+    .lm-visor-aro .ae { left: 0; top: 0; } .lm-visor-aro .ad { right: 0; top: 0; } .lm-visor-aro .be { left: 0; bottom: 0; } .lm-visor-aro .bd { right: 0; bottom: 0; }
+    .lm-visor-aro .cima, .lm-visor-aro .baixo { left: 29px; right: 29px; width: auto; background-size: 1px 100%; background-repeat: repeat-x; } .lm-visor-aro .cima { top: 0; } .lm-visor-aro .baixo { bottom: 0; }
+    .lm-visor-aro .esq, .lm-visor-aro .dir { top: 29px; bottom: 29px; height: auto; background-size: 100% 1px; background-repeat: repeat-y; } .lm-visor-aro .esq { left: 0; } .lm-visor-aro .dir { right: 0; }
+    .lm-visor.pronto .lm-visor-fundo, .lm-visor.pronto .lm-visor-neon { opacity: 1; }
     .lm-visor.pronto .lm-visor-moldura { clip-path: none; }
-    .lm-visor-moldura::before { content: ""; position: absolute; inset: -5px; z-index: -1; border-radius: 31px; pointer-events: none; box-shadow: 0 0 14px 3px #ff2fb4, 0 0 36px 8px rgba(0, 240, 255, 0.45); animation: lm-neon 6s linear infinite; }
+    html.lm-sem-rolagem { overflow: hidden; scrollbar-gutter: stable; }
     .lm-visor-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem; padding: 0 0.35rem 0.6rem; color: #17203d; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
-    .lm-visor-nome { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; font: 700 0.9rem/1.35 ui-monospace, Consolas, monospace; }
+    .lm-visor-nome { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; font: 700 2.25rem/1.25 ui-monospace, Consolas, monospace; }   /* desde a rev.92, 2,5 vezes o 0,9rem de antes (o autor: "2,5x mais o tamanho dessa fonte nesses títulos") */
     .lm-visor-tipo { padding: 0.05rem 0.6rem; border-radius: 999px; background: rgba(23, 32, 61, 0.85); color: #ffe9a8; font: 700 0.75rem/1.6 Arial, Helvetica, sans-serif; text-shadow: none; }
     .lm-visor-fecha { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8d8, #c9a845 60%, #7a6420); color: #17203d; font: 700 1rem/1 Arial, Helvetica, sans-serif; cursor: pointer; box-shadow: inset -1px -2px 3px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.5); }
     .lm-visor-fecha:hover, .lm-visor-fecha:focus-visible { outline: none; box-shadow: 0 0 0 2px #17203d, 0 0 14px #ffe27a; }
-    .lm-visor-tela { flex: 1; min-height: 0; overflow: auto; padding: 1rem 1.25rem; border-radius: 16px; background: #0c0a22; color: #eeeaff; box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.85), inset -2px -2px 6px rgba(255, 255, 255, 0.16); }
-    .lm-visor-tela.html { padding: 0; overflow: hidden; background: #fff; }
-    .lm-visor-tela iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 16px; }
+    .lm-visor-tela { flex: 1; min-height: 0; overflow: auto; padding: 1rem 1.25rem; border-radius: 16px; background: #0c0a22; color: #eeeaff; box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.85), inset -2px -2px 6px rgba(255, 255, 255, 0.16); transition: background-color 0.35s ease; }
+    .lm-visor-tela > * { animation: lm-aparece 0.35s ease both; }
+    .lm-visor-tela.html { padding: 0; overflow: hidden; } .lm-visor-tela.html.carregado { background: #fff; }
+    .lm-visor-tela iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 16px; opacity: 0; transition: opacity 0.35s ease; animation: none; }
+    .lm-visor-tela iframe.pronto { opacity: 1; }
     .lm-visor-tela pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.88rem/1.55 ui-monospace, Consolas, monospace; color: #f1ecff; }
     .lm-visor-tela .lm-md { font: 1rem/1.6 Georgia, "Times New Roman", serif; }
     .lm-md h1, .lm-md h2, .lm-md h3, .lm-md h4 { margin: 1.2em 0 0.5em; line-height: 1.25; color: #ffe27a; font-family: Arial, Helvetica, sans-serif; }
@@ -131,9 +139,11 @@
     @keyframes lm-pulso { 50% { transform: scale(1.12); box-shadow: 0 0 26px #ff6fd0, 0 0 52px rgba(0, 240, 255, 0.7); } }
     @keyframes lm-surge { from { opacity: 0; transform: translateY(8px) scale(0.98); filter: blur(2px); } }
     @keyframes lm-neon { to { filter: hue-rotate(360deg); } }
+    @keyframes lm-aparece { from { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
-      .lm-painel, .lm-quadro, .lm-seta, .lm-visor, .lm-visor-moldura { transition: none; }
-      .lm-botao, .lm-botao::before, .lm-astro, .lm-quadro::before, .lm-quadro::after, .lm.aberto .lm-doc, .lm.aberto .lm-lingua, .lm-visor-moldura::before { animation: none; }
+      .lm-painel, .lm-quadro, .lm-seta, .lm-visor-tela, .lm-visor-tela iframe { transition: none; }
+      .lm-visor-tela > * { animation: none; }
+      .lm-botao, .lm-botao::before, .lm-astro, .lm-quadro::before, .lm-quadro::after, .lm.aberto .lm-doc, .lm.aberto .lm-lingua, .lm-visor-neon { animation: none; }
     }
     /* painel:fim */
   </style>
@@ -435,7 +445,7 @@
               </article>
             </div>
             <p class="lm-nada">Nenhum arquivo com esse nome.</p>
-            <p class="lm-pe">Cada arquivo abre num quadro que sai do centro da tela e a cobre: o .md formatado, o .html e o .txt, lidos do próprio site; o ✕, o Esc ou um clique fora da moldura fecham. Os da pasta .github, que o site não publica, e os do privado ficam sem clique. Nenhum link leva ao GitHub. Bandeiras: flag-icons, licença MIT (assets/flags/LICENSE); o .md formatado: markdown-it 14.1.0, licença MIT (assets/vendor/markdown-it/LICENSE).</p>
+            <p class="lm-pe">Cada arquivo abre num quadro que sai do centro da tela e a cobre, em 1,5 s: o .md formatado, o .html e o .txt, lidos do próprio site; o ✕, o Esc ou um clique fora da moldura fecham, e o quadro volta ao centro no mesmo 1,5 s. Os da pasta .github, que o site não publica, e os do privado ficam sem clique. Nenhum link leva ao GitHub. Bandeiras: flag-icons, licença MIT (assets/flags/LICENSE); o .md formatado: markdown-it 14.1.0, licença MIT (assets/vendor/markdown-it/LICENSE).</p>
           </div>
         </div>
       </div>
@@ -591,16 +601,91 @@
           if (ehGithub(u)) { var s = a.ownerDocument.createElement('span'); s.textContent = a.textContent; a.replaceWith(s); }
         });
       }
+      // o quadro explode do centro da tela em 1,5 s e implode no mesmo 1,5 s, exatamente ao contrário (o autor, 04/12/2026: "ao
+      // sair com Esc ou outro recursos de saída, simetricamente e reversamente implode! 1,5s para abrir e o mesmo tempo em segundos
+      // (1 e meio) para fechar. idêntico."; "a borda dela conservando o tamanho e só implodindo o interior dela"): a borda tem
+      // sempre a mesma largura; os quatro cantos andam, os quatro lados esticam, e o interior se recorta junto com eles
+      var DURA = 1500, CURVA = 'cubic-bezier(0.37, 0, 0.63, 1)', RAIO = 30;
+      function quadros(v) {
+        var cx = v.querySelector('.lm-visor-caixa'), dx = Math.max(0, cx.clientWidth / 2 - RAIO), dy = Math.max(0, cx.clientHeight / 2 - RAIO);
+        function px(n) { return n.toFixed(2) + 'px'; }
+        function aro(c) { return v.querySelector('.lm-visor-aro .' + c); }
+        function anda(x, y) { return [{ transform: 'translate(' + px(x) + ', ' + px(y) + ')' }, { transform: 'translate(0px, 0px)' }]; }
+        return [
+          [v.querySelector('.lm-visor-fundo'), [{ opacity: 0 }, { opacity: 1 }]],
+          [cx, [{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1 }]],
+          [v.querySelector('.lm-visor-neon'), [{ opacity: 0 }, { opacity: 0, offset: 0.9 }, { opacity: 1 }]],
+          [v.querySelector('.lm-visor-moldura'), [{ clipPath: 'inset(' + px(dy + 3) + ' ' + px(dx + 3) + ' round 27px)' }, { clipPath: 'inset(3px 3px round 27px)' }]],
+          [aro('ae'), anda(dx, dy)], [aro('ad'), anda(-dx, dy)], [aro('be'), anda(dx, -dy)], [aro('bd'), anda(-dx, -dy)],
+          [aro('cima'), [{ transform: 'translateY(' + px(dy) + ') scaleX(0)' }, { transform: 'translateY(0px) scaleX(1)' }]],
+          [aro('baixo'), [{ transform: 'translateY(' + px(-dy) + ') scaleX(0)' }, { transform: 'translateY(0px) scaleX(1)' }]],
+          [aro('esq'), [{ transform: 'translateX(' + px(dx) + ') scaleY(0)' }, { transform: 'translateX(0px) scaleY(1)' }]],
+          [aro('dir'), [{ transform: 'translateX(' + px(-dx) + ') scaleY(0)' }, { transform: 'translateX(0px) scaleY(1)' }]]
+        ];
+      }
       function fechaVisor(ja) {
         if (!visor) return;
-        var v = visor; visor = null;
+        var v = visor, an = v.lmAnim; visor = null;
         if (ativo) { ativo.setAttribute('aria-expanded', 'false'); ativo = null; }
-        document.documentElement.classList.remove('lm-sem-rolagem');
-        if (ja || reduz) { v.remove(); return; }
-        v.classList.remove('pronto');
-        requestAnimationFrame(function () { requestAnimationFrame(function () {
-          v.classList.remove('aberto'); setTimeout(function () { v.remove(); }, 850);
-        }); });
+        var feito = false;
+        function fim() { if (feito) return; feito = true; v.remove(); if (!visor) document.documentElement.classList.remove('lm-sem-rolagem'); }
+        if (ja || !an) { if (an) an.forEach(function (a) { a.cancel(); }); fim(); return; }
+        if (an[0].playState === 'finished') {   // aberto por inteiro: as contas com o tamanho de agora (a janela pode ter mudado)
+          var q = quadros(v); an.forEach(function (a, i) { a.effect.setKeyframes(q[i][1]); });
+        }
+        an.forEach(function (a) { a.reverse(); });   // a explosão ao contrário, do ponto em que estiver
+        an[0].finished.then(fim, fim); setTimeout(fim, DURA + 400);
+      }
+      // a moldura côncava (o autor, 04/12/2026: "A moldura é redonda no 3d no sentido de baixo relevo: é dourada tipo OURO no
+      // externo e vai ficando azulada. é como se o mais externo estivesse mais alto e a parte mais interna estivesse abaixando em
+      // redondo e não um abaixando em linha reta."): o friso de fora é o ponto mais alto; dele, a superfície desce num arco
+      // (um quarto de elipse, mais fundo que largo) até o chão azulado de dentro; a luz vem do alto à esquerda, com o brilho do
+      // metal, e o fundo da curva recebe menos luz. Desenhada pixel a pixel num canvas, na densidade da tela, uma vez só
+      var molduras = {};
+      function lmMoldura(k) {
+        if (molduras[k]) return molduras[k];
+        var R = RAIO, FRISO = 1.4, CURVA_PX = 22, FUNDO = 1.8, S = 2 * R + 1, N = S * k;
+        function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+        function srgb(x) { x = Math.min(1, Math.max(0, x)); return Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055)); }
+        function un(a, b, c) { var n = Math.sqrt(a * a + b * b + c * c); return [a / n, b / n, c / n]; }
+        var OURO = [222, 178, 52].map(lin), AZUL = [118, 152, 212].map(lin), BRILHO_OURO = [1, 0.85, 0.5], BRILHO_AZUL = [0.82, 0.9, 1];
+        var LUZ = un(-0.5, -0.72, 0.85), MEIO = un(LUZ[0], LUZ[1], LUZ[2] + 1);
+        function tom(t, n, ao) {   // t: 0 no friso de fora, 1 no chão de dentro; n: a normal da superfície; ao: a luz que chega ao fundo
+          var m = Math.min(1, Math.max(0, (t - 0.12) / 0.8)); m = m * m * (3 - 2 * m);
+          var dif = Math.max(0, n[0] * LUZ[0] + n[1] * LUZ[1] + n[2] * LUZ[2]);
+          var esp = Math.pow(Math.max(0, n[0] * MEIO[0] + n[1] * MEIO[1] + n[2] * MEIO[2]), 38);
+          var ceu = 0.82 - 0.22 * n[1];   // o metal reflete o alto, mais claro
+          var c = [];
+          for (var i = 0; i < 3; i++) {
+            var base = OURO[i] + (AZUL[i] - OURO[i]) * m, br = BRILHO_OURO[i] + (BRILHO_AZUL[i] - BRILHO_OURO[i]) * m;
+            c.push(srgb((base * (0.42 + 0.85 * dif) * ceu + br * esp * 0.8) * ao));
+          }
+          return c;
+        }
+        var cv = document.createElement('canvas'); cv.width = cv.height = N;
+        var g = cv.getContext('2d'), im = g.createImageData(N, N), d8 = im.data;
+        for (var iy = 0; iy < N; iy++) for (var ix = 0; ix < N; ix++) {
+          var x = (ix + 0.5) / k, y = (iy + 0.5) / k;
+          var cx = Math.min(Math.max(x, R), S - R), cy = Math.min(Math.max(y, R), S - R), ddx = cx - x, ddy = cy - y;
+          var q = Math.sqrt(ddx * ddx + ddy * ddy), d = R - q, nx = q > 1e-6 ? ddx / q : 0, ny = q > 1e-6 ? ddy / q : 0, c;
+          if (d < FRISO) c = tom(0, [0, 0, 1], 1);
+          else if (d < FRISO + CURVA_PX) {
+            var t = (d - FRISO) / CURVA_PX, u = 1 - t, s = FUNDO * u / Math.sqrt(Math.max(0.004, 1 - u * u));
+            c = tom(t, un(s * nx, s * ny, 1), 1 - 0.34 * t * t);
+          } else { var e = Math.max(0, 1 - (d - FRISO - CURVA_PX) / (R - FRISO - CURVA_PX)); c = tom(1, [0, 0, 1], 1 - 0.34 * e * e); }
+          var o = (iy * N + ix) * 4;
+          d8[o] = c[0]; d8[o + 1] = c[1]; d8[o + 2] = c[2]; d8[o + 3] = Math.round(255 * Math.min(1, Math.max(0, d * k + 0.5)));
+        }
+        g.putImageData(im, 0, 0);
+        function peca(x, y, w, h) {
+          var p = document.createElement('canvas'); p.width = w * k; p.height = h * k;
+          p.getContext('2d').drawImage(cv, x * k, y * k, w * k, h * k, 0, 0, w * k, h * k);
+          return p.toDataURL('image/png');
+        }
+        var chao = tom(1, [0, 0, 1], 1);
+        return (molduras[k] = { chao: 'rgb(' + chao.join(', ') + ')', pecas: {
+          ae: peca(0, 0, R, R), ad: peca(S - R, 0, R, R), be: peca(0, S - R, R, R), bd: peca(S - R, S - R, R, R),
+          cima: peca(R, 0, 1, R), baixo: peca(R, S - R, 1, R), esq: peca(0, R, R, 1), dir: peca(S - R, R, R, 1) } });
       }
       function carregaMd(feito) {
         if (mdit) { feito(); return; }
@@ -627,16 +712,19 @@
         if (t && SITES.indexOf(u.hostname) >= 0) { mostra(u.href, t, nomeDe(u)); return; }
         window.open(u.href, '_blank', 'noopener');
       }
-      function mostra(url, tipo, nome) {
+      function mostra(url, tipo, nome, espera) {
         url = new URL(url, location.href).href;
         var meu = visor, tela = meu.querySelector('.lm-visor-tela');
         meu.querySelector('.lm-visor-nome').textContent = nome;
         meu.querySelector('.lm-visor-tipo').textContent = TIPOS[tipo];
         meu.setAttribute('aria-label', 'Quadro: ' + nome);
-        tela.className = 'lm-visor-tela ' + tipo;
+        tela.className = 'lm-visor-tela';
         tela.innerHTML = '<p class="lm-visor-aviso">Abrindo…</p>';
-        fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function (texto) {
+        // o conteúdo entra depois da explosão (desde a rev.92): nada pesado enquanto o quadro anima, para ela ser lisa
+        Promise.all([fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }), espera]).then(function (res) {
+          var texto = res[0];
           if (visor !== meu) return;
+          tela.className = 'lm-visor-tela ' + tipo;
           if (tipo === 'txt') { var pre = document.createElement('pre'); pre.textContent = texto; tela.replaceChildren(pre); tela.scrollTop = 0; return; }
           if (tipo === 'md') {
             carregaMd(function (erro) {
@@ -661,6 +749,7 @@
           semGithub(d, url);
           var f = document.createElement('iframe'); f.title = nome;
           f.addEventListener('load', function () {
+            tela.classList.add('carregado'); f.classList.add('pronto');
             try { var cd = f.contentDocument; cd.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[href]'); if (a) navega(ev, a, cd); }); } catch (x) {}
           });
           f.srcdoc = '<!doctype html>' + d.documentElement.outerHTML;
@@ -674,19 +763,26 @@
         fechaVisor(true);
         var v = visor = document.createElement('div');
         v.className = 'lm-visor'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
-        v.innerHTML = '<div class="lm-visor-moldura"><div class="lm-visor-topo"><span class="lm-visor-nome"></span><span class="lm-visor-tipo"></span>' +
-          '<button class="lm-visor-fecha" type="button" aria-label="Fechar o quadro" title="Fechar">✕</button></div><div class="lm-visor-tela"></div></div>';
+        v.innerHTML = '<div class="lm-visor-fundo"></div><div class="lm-visor-caixa"><div class="lm-visor-neon"></div>' +
+          '<div class="lm-visor-moldura"><div class="lm-visor-topo"><span class="lm-visor-nome"></span><span class="lm-visor-tipo"></span>' +
+          '<button class="lm-visor-fecha" type="button" aria-label="Fechar o quadro" title="Fechar">✕</button></div><div class="lm-visor-tela"></div></div>' +
+          '<div class="lm-visor-aro" aria-hidden="true"><i class="cima"></i><i class="baixo"></i><i class="esq"></i><i class="dir"></i>' +
+          '<i class="ae"></i><i class="ad"></i><i class="be"></i><i class="bd"></i></div></div>';
+        var m = lmMoldura(Math.max(1, Math.ceil(window.devicePixelRatio || 1)));
+        v.querySelector('.lm-visor-moldura').style.backgroundColor = m.chao;
+        v.querySelectorAll('.lm-visor-aro i').forEach(function (i) { i.style.backgroundImage = 'url(' + m.pecas[i.className] + ')'; });
         document.body.appendChild(v);   // por cima da página, saindo do centro da tela (desde a rev.90)
         document.documentElement.classList.add('lm-sem-rolagem');
         ativo = chip; chip.setAttribute('aria-expanded', 'true');
         v.querySelector('.lm-visor-fecha').addEventListener('click', function () { fechaVisor(); chip.focus(); });
-        v.addEventListener('click', function (ev) { if (ev.target === v) { fechaVisor(); chip.focus(); } });   // fora da moldura
-        v.querySelector('.lm-visor-moldura').addEventListener('transitionend', function (ev) {
-          if (ev.propertyName === 'clip-path' && v.classList.contains('aberto')) v.classList.add('pronto');
-        });
-        mostra(chip.getAttribute('data-url'), chip.getAttribute('data-tipo'), chip.getAttribute('data-nome'));
-        if (reduz) v.classList.add('aberto', 'pronto');
-        else requestAnimationFrame(function () { requestAnimationFrame(function () { v.classList.add('aberto'); }); });
+        v.querySelector('.lm-visor-fundo').addEventListener('click', function () { fechaVisor(); chip.focus(); });   // fora da moldura
+        var espera = null;
+        if (reduz || !v.animate) v.classList.add('pronto');
+        else {
+          v.lmAnim = quadros(v).map(function (q) { return q[0].animate(q[1], { duration: DURA, easing: CURVA, fill: 'both' }); });
+          espera = v.lmAnim[0].finished.catch(function () {});
+        }
+        mostra(chip.getAttribute('data-url'), chip.getAttribute('data-tipo'), chip.getAttribute('data-nome'), espera);
         v.querySelector('.lm-visor-fecha').focus({ preventScroll: true });
       }
       lm.addEventListener('click', function (ev) {
