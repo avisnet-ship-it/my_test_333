@@ -92,7 +92,7 @@ How the lab works
 Version
 -------
 
-1. This lab follows version v4.6.0 (SenaJG-rev.93) of the website, of 2026-12-04.
+1. This lab follows version v4.6.1 (SenaJG-rev.102) of the website, of 2026-12-04.
 2. The version process (tags, branches and Releases) is in VERSIONING.md, in the project's private repository, avisnet-ship-it/privado.
 3. The AI agent files here remind the agents to read it before acting.
 
