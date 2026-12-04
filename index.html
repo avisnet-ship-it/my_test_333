@@ -908,9 +908,44 @@
         var tela = v.querySelector('.lm-visor-tela'), f = tela.querySelector('iframe'), sel = '';
         try { var s = window.getSelection(); if (s && s.rangeCount && tela.contains(s.anchorNode)) sel = String(s); } catch (x) {}
         if (!sel.trim() && f) { try { sel = String(f.contentWindow.getSelection() || ''); } catch (x) {} }
-        if (sel.trim()) return sel;
-        if (f) { try { return f.contentDocument.body.innerText; } catch (x) { return ''; } }
-        return tela.innerText;
+        if (sel.trim()) return { texto: sel, selecionado: true };
+        if (f) { try { return { texto: f.contentDocument.body.innerText, selecionado: false }; } catch (x) { return { texto: '', selecionado: false }; } }
+        return { texto: tela.innerText, selecionado: false };
+      }
+      // o começo na língua do arquivo (desde a rev.97; o autor, 04/12/2026: "Os arquivos em português html md e txt que tiverem o
+      // início em inglês, se não estiverem selecionados em trechos, deve começar a leitura na parte pt-BR. tb pra todos os idiomas
+      // estrangeiros não inglês, que tiverem um trecho pré-âmbulo em inglês, ao clicar no autofalante, deve começar a ler a partir da
+      // língua nativa estrangeira própria, e, se tiver algo selecionado, aí leem em voz o trecho selecionado."): sem trecho
+      // selecionado, num arquivo que não é em inglês, a leitura pula o bloco de autoria do começo (do "Developed-by:" ao
+      // "Co-developed-by:") e os parágrafos em inglês que vierem antes do primeiro na língua do arquivo; com trecho, lê o trecho
+      var PARADAS = {   // palavras muito comuns de cada língua, para achar o primeiro parágrafo na língua do arquivo
+        en: 'the and of to is with for are this that which from it on by be as at or was has have',
+        pt: 'de da do das dos que não para com uma um os em é são ao pelo pela também você isso está este esta mais como por sobre entre foi nas nos',
+        it: 'il lo la gli le di del della dei che non per con una uno è sono al alla nel nella anche questo questa più come chi ed ha',
+        es: 'el los las de del que para con una es son al en por también este esta más como y',
+        fr: 'le la les de des du que pas pour avec une est sont au aux dans sur aussi ce cette plus comme et qui',
+        de: 'der die das und ist nicht mit für ein eine den dem des zu von auch sind auf im wie oder',
+        nl: 'de het een en van niet met voor op zijn ook dat die te',
+        pl: 'i w z na się nie jest to że do od oraz jak dla po przez',
+        sv: 'och att det som en är inte med för på av den till också om',
+        ga: 'agus ar na ag tá atá sé sí don ón leis chun níl bhí go'
+      };
+      var PALAVRAS = {}; Object.keys(PARADAS).forEach(function (k) { PALAVRAS[k] = new Set(PARADAS[k].split(' ')); });
+      function ehNativo(bloco, base) {
+        if (base === 'hi') return (bloco.match(/[\u0900-\u097F]/g) || []).length >= 3;
+        if (base === 'ja') return (bloco.match(/[\u3040-\u30FF\u4E00-\u9FFF]/g) || []).length >= 3;
+        var lista = PALAVRAS[base], n = 0, e = 0;
+        if (!lista) return true;
+        bloco.toLowerCase().split(/[^\p{L}]+/u).forEach(function (w) { if (lista.has(w)) n++; if (PALAVRAS.en.has(w)) e++; });
+        return n >= 1 && n >= e;
+      }
+      function inicioNativo(texto, lingua) {
+        var base = lingua.slice(0, 2).toLowerCase();
+        if (base === 'en') return texto;
+        var t = texto.replace(/^\s*Developed-by:[\s\S]*?Co-developed-by:[^\n]*(\n\s*Claude-Session:[^\n]*)?/i, '');
+        var blocos = t.split(/\n\s*\n/);
+        for (var i = 0; i < blocos.length; i++) if (ehNativo(blocos[i], base)) return blocos.slice(i).join('\n\n');
+        return t;
       }
       function preparaFala(v, nome) {
         var b = v.querySelector('.lm-visor-fala');
@@ -918,7 +953,8 @@
         b.addEventListener('mousedown', function (ev) { ev.preventDefault(); });   // o clique não desfaz o trecho selecionado
         b.addEventListener('click', function () {
           if (falando) { cala(); return; }
-          var texto = textoDoQuadro(v), lingua = linguaDe(nome, texto), voz = vozPara(lingua), lista = pedacos(texto);
+          var lido = textoDoQuadro(v), lingua = linguaDe(nome, lido.texto);
+          var texto = lido.selecionado ? lido.texto : inicioNativo(lido.texto, lingua), voz = vozPara(lingua), lista = pedacos(texto);
           if (!lista.length) return;
           fala.cancel();
           var meu = falando = {};
