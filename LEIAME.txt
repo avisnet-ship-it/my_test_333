@@ -95,7 +95,7 @@ Como funciona o laboratório
 Versão
 ------
 
-1. Este laboratório acompanha a versão v4.10.0 (SenaJG-rev.116) do site, de 08/12/2026.
+1. Este laboratório acompanha a versão v4.11.0 (SenaJG-rev.119) do site, de 08/12/2026.
 2. O processo de versão (tags, branches e Releases) está no VERSIONING.md do repositório privado do projeto, avisnet-ship-it/privado.
 3. Os arquivos dos agentes de IA daqui lembram os agentes de lê-lo antes de agir.
 
@@ -110,7 +110,7 @@ Arquivos
    4. A versão em português: LEIAME.md (/LEIAME.md), LEIAME.txt (/LEIAME.txt) e LEIAME.html (/LEIAME.html).
    5. Os nomes seguem o padrão de mercado: README.<língua>.md, com o código BCP 47 da língua, sem a região.
    6. Todos os arquivos ficam em UTF-8.
-3. Os arquivos dos agentes de IA, com as instruções para os agentes, que levam ao repositório privado, cada um com o seu .txt e o seu .html: o AGENTS.md, o principal, e as cópias iguais dele, CLAUDE.md, GEMINI.md e .github/copilot-instructions.md; a continuação, AGENTS.continuation.md; e os espelhos em português, AGENTS-PORTUGUESE.md, CLAUDE-PORTUGUESE.md, GEMINI-PORTUGUESE.md, .github/copilot-instructions-portuguese.md e AGENTS-PORTUGUESE.continuation.md.
+3. Os arquivos dos agentes de IA, com as instruções para os agentes, que levam ao repositório privado, cada um com o seu .txt e o seu .html: o AGENTS.md, o principal, e as cópias iguais dele, CLAUDE.md, GEMINI.md, CODEX.md e .github/copilot-instructions.md; a continuação, AGENTS.continuation.md; e os espelhos em português, AGENTS-PORTUGUESE.md, CLAUDE-PORTUGUESE.md, GEMINI-PORTUGUESE.md, CODEX-PORTUGUESE.md, .github/copilot-instructions-portuguese.md e AGENTS-PORTUGUESE.continuation.md.
 4. O perfil do autor: PROFILE.md (inglês) e PORTFÓLIO-(PROFILE).md (português), cada um com o .txt e o .html, sem indexação, como todas as páginas do laboratório.
 5. CNAME: o domínio do laboratório (lab.senajg.com.br).
 6. index.html: a página inicial, o menu com os links dos testes.
