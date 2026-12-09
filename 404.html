@@ -13,7 +13,13 @@
       ["/readme.pt.html", "/LEIAME.html"],
       ["/README.pt.html", "/LEIAME.html"],
       ["/README.pt.md", "/LEIAME.md"],
-      ["/README.pt.txt", "/LEIAME.txt"]
+      ["/README.pt.txt", "/LEIAME.txt"],
+      ["/CODEX.html", "/AGENTS.html"],
+      ["/CODEX.md", "/AGENTS.md"],
+      ["/CODEX.txt", "/AGENTS.txt"],
+      ["/CODEX-PORTUGUESE.html", "/AGENTS-PORTUGUESE.html"],
+      ["/CODEX-PORTUGUESE.md", "/AGENTS-PORTUGUESE.md"],
+      ["/CODEX-PORTUGUESE.txt", "/AGENTS-PORTUGUESE.txt"]
     ];
     for (var i = 0; i < ANTIGOS.length; i++) {
       if (location.pathname === ANTIGOS[i][0]) { location.replace(ANTIGOS[i][1] + location.search + location.hash); break; }
