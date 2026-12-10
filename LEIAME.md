@@ -97,7 +97,7 @@ Os quatro repositórios, na ordem oficial:
 
 ## Versão
 
-1. Este laboratório acompanha a versão **v5.1.0** (SenaJG-rev.134) do site, de 10/12/2026.
+1. Este laboratório acompanha a versão **v5.2.0** (SenaJG-rev.136) do site, de 10/12/2026.
 2. O processo de versão (tags, branches e Releases) está no `VERSIONING.md` do repositório privado do projeto, `avisnet-ship-it/privado`.
 3. Os arquivos dos agentes de IA daqui lembram os agentes de lê-lo antes de agir.
 
