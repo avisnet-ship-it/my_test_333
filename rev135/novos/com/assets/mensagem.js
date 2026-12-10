@@ -1,0 +1,81 @@
+// As mensagens dos visitantes para o autor (prévia rev135, depois da v5.1.0). Pedidos do autor de 10/12/2026 (as falas
+// literais estão em tools/janela-versao/falas-do-autor.md, no privado):
+//  - um formulário só no Formspree (https://formspree.io/f/mdezaqjk), com o envio feito por este script nosso, sem a
+//    biblioteca deles ("Eu não vou usar a biblioteca dele, então a gente faz do nosso jeito.");
+//  - o campo escondido "origem" diz de qual caixa do site a mensagem veio;
+//  - o e-mail do visitante é opcional (no Formspree, "Email, not required"); vazio, ele nem é enviado; preenchido, vira
+//    o "Responder para" da mensagem que chega ao autor;
+//  - o visitante não sai do site: a resposta aparece na própria caixa. Sem JavaScript, o formulário continua funcionando
+//    pelo action e pelo method="POST" (aí, o Formspree mostra a página dele).
+// Também usado pela janela da versão (assets/versao-site.js), pelo window.SenaMsg.cria.
+(function () {
+  'use strict';
+  var lang = (document.documentElement.lang || 'pt').slice(0, 2);
+  var T = {
+    pt: { nome: 'Seu nome', email: 'Seu e-mail (opcional)', msg: 'Mensagem', enviar: 'Enviar', enviando: 'Enviando…',
+          ok: 'Mensagem enviada. Obrigado!', erro: 'Não foi possível enviar agora. Tente de novo em instantes.', vazia: 'Escreva a mensagem antes de enviar.' },
+    en: { nome: 'Your name', email: 'Your e-mail (optional)', msg: 'Message', enviar: 'Send', enviando: 'Sending…',
+          ok: 'Message sent. Thank you!', erro: 'It was not possible to send right now. Please try again shortly.', vazia: 'Please write the message before sending.' },
+    it: { nome: 'Il tuo nome', email: 'La tua e-mail (facoltativa)', msg: 'Messaggio', enviar: 'Invia', enviando: 'Invio in corso…',
+          ok: 'Messaggio inviato. Grazie!', erro: 'Non è stato possibile inviare ora. Riprova tra poco.', vazia: 'Scrivi il messaggio prima di inviarlo.' }
+  }[lang] || null;
+  var ENDERECO = 'https://formspree.io/f/mdezaqjk';
+
+  var CSS = '.msg-quadro{box-sizing:border-box;max-width:40rem;margin:2.2rem auto 1rem;padding:1.4rem 1.3rem 1.2rem;border:1.5px solid rgba(143,211,255,.55);border-radius:22px;background:rgba(4,12,44,.62);box-shadow:0 0 22px rgba(60,140,255,.25);text-align:left}' +
+    '.msg-quadro h2{margin:0 0 1rem;font:700 clamp(1.05rem,2.6vw,1.35rem)/1.3 Orbitron,Arial,sans-serif;letter-spacing:.04em;color:#8fd3ff;text-align:center}' +
+    '.msg-form{display:flex;flex-direction:column;gap:.75rem;margin:0}' +
+    '.msg-form label{display:flex;flex-direction:column;gap:.3rem;font:600 .9rem/1.3 Raleway,Arial,sans-serif;color:#d6ecff}' +
+    '.msg-form input,.msg-form textarea{box-sizing:border-box;width:100%;padding:.65rem .8rem;border:1px solid rgba(143,211,255,.45);border-radius:12px;background:rgba(0,4,20,.7);color:#fff;font:16px/1.4 Raleway,Arial,sans-serif}' +
+    '.msg-form textarea{min-height:8rem;resize:vertical}' +
+    '.msg-form input:focus,.msg-form textarea:focus{outline:none;border-color:#8fd3ff;box-shadow:0 0 10px rgba(143,211,255,.6)}' +
+    '.msg-form button{align-self:flex-end;min-width:7rem;padding:.6em 1.5em;border:1.5px solid #8fd3ff;border-radius:999px;background:rgba(10,40,120,.75);color:#e8f2ff;font:700 .95rem Orbitron,Arial,sans-serif;letter-spacing:.08em;cursor:pointer}' +
+    '.msg-form button:hover,.msg-form button:focus-visible{background:rgba(40,100,230,.85);outline:none;box-shadow:0 0 14px #8fd3ff}' +
+    '.msg-form button[disabled]{opacity:.6;cursor:wait}' +
+    '.msg-linha{display:flex;gap:.6rem;align-items:flex-end}.msg-linha label{flex:1}' +
+    '.msg-estado{min-height:1.2em;margin:0;font:600 .95rem/1.4 Raleway,Arial,sans-serif;color:#f1c03b}.msg-estado.erro{color:#ffb4c4}' +
+    '.msg-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '@media (max-width:480px){.msg-linha{flex-direction:column;align-items:stretch}.msg-form button{align-self:stretch}}';
+  if (!document.getElementById('msg-estilo')) { var st = document.createElement('style'); st.id = 'msg-estilo'; st.textContent = CSS; document.head.appendChild(st); }
+
+  function liga(form) {
+    if (!T || form.dataset.ligado) return; form.dataset.ligado = '1';
+    var estado = form.querySelector('.msg-estado'), botao = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var texto = form.querySelector('[name="mensagem"]');
+      if (!texto.value.trim()) { estado.className = 'msg-estado erro'; estado.textContent = T.vazia; texto.focus(); return; }
+      var dados = new FormData(form);
+      if (!String(dados.get('email') || '').trim()) dados.delete('email');   // o e-mail é opcional: vazio, não vai
+      if (!String(dados.get('nome') || '').trim()) dados.delete('nome');
+      botao.disabled = true; estado.className = 'msg-estado'; estado.textContent = T.enviando;
+      fetch(form.action || ENDERECO, { method: 'POST', body: dados, headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok !== false; }); })
+        .then(function (ok) {
+          botao.disabled = false;
+          if (ok) { form.reset(); estado.className = 'msg-estado'; estado.textContent = T.ok; }
+          else { estado.className = 'msg-estado erro'; estado.textContent = T.erro; }
+        })
+        .catch(function () { botao.disabled = false; estado.className = 'msg-estado erro'; estado.textContent = T.erro; });
+    });
+  }
+
+  // monta um formulário (para a janela da versão): variante 'completo' (nome, e-mail, mensagem) ou 'curto' (mensagem, e-mail)
+  function cria(variante, origem) {
+    var f = document.createElement('form');
+    f.className = 'msg-form'; f.action = ENDERECO; f.method = 'POST'; f.dataset.variante = variante;
+    var h = '<input type="hidden" name="origem" value="">';
+    if (variante === 'completo') h += '<label>' + T.nome + '<input type="text" name="nome" autocomplete="name" maxlength="120"></label>';
+    var em = '<label>' + T.email + '<input type="email" name="email" autocomplete="email" maxlength="200"></label>';
+    if (variante === 'completo') h += em;
+    h += '<label>' + T.msg + '<textarea name="mensagem" required maxlength="5000"></textarea></label>';
+    var bt = '<button type="submit">' + T.enviar + '</button>';
+    h += variante === 'curto' ? '<div class="msg-linha">' + em + bt + '</div>' : bt;
+    h += '<p class="msg-estado" role="status" aria-live="polite"></p>';
+    f.innerHTML = h; f.querySelector('[name="origem"]').value = origem;
+    liga(f); return f;
+  }
+
+  window.SenaMsg = { liga: liga, cria: cria, textos: T };
+  function inicia() { document.querySelectorAll('form.msg-form').forEach(liga); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
+})();
