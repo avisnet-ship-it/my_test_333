@@ -47,6 +47,19 @@
       var dados = new FormData(form);
       if (!String(dados.get('email') || '').trim()) dados.delete('email');   // o e-mail é opcional: vazio, não vai
       if (!String(dados.get('nome') || '').trim()) dados.delete('nome');
+      // as informações de origem, no final do e-mail (decisão do autor de 10/12/2026: todas, menos o IP, que não é colhido)
+      var agora = new Date(), fuso = '';
+      try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (x) {}
+      var dh = agora.getFullYear() + '-' + String(agora.getMonth() + 1).padStart(2, '0') + '-' + String(agora.getDate()).padStart(2, '0') + ' ' +
+        String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0') + ':' + String(agora.getSeconds()).padStart(2, '0');
+      var off = -agora.getTimezoneOffset(), sinal = off >= 0 ? '+' : '−';
+      off = Math.abs(off);
+      dados.append('origem_pagina', location.href);
+      dados.append('origem_data_hora', dh + ' (UTC' + sinal + Math.floor(off / 60) + (off % 60 ? ':' + String(off % 60).padStart(2, '0') : '') + (fuso ? ', ' + fuso : '') + ')');
+      dados.append('origem_idioma', (navigator.languages && navigator.languages.length ? navigator.languages.join(', ') : navigator.language) || '');
+      dados.append('origem_navegador_e_sistema', navigator.userAgent || '');
+      dados.append('origem_tela', (screen.width + ' × ' + screen.height) + ' (janela ' + window.innerWidth + ' × ' + window.innerHeight + ', densidade ' + (window.devicePixelRatio || 1) + ')');
+      dados.append('origem_chegou_de', document.referrer || '(não informado pelo navegador)');
       botao.disabled = true; estado.className = 'msg-estado'; estado.textContent = T.enviando;
       fetch(form.action || ENDERECO, { method: 'POST', body: dados, headers: { Accept: 'application/json' } })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok !== false; }); })
