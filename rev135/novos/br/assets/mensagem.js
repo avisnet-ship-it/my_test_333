@@ -12,17 +12,17 @@
   'use strict';
   var lang = (document.documentElement.lang || 'pt').slice(0, 2);
   var T = {
-    pt: { nome: 'Seu nome', email: 'Seu e-mail (opcional)', msg: 'Mensagem', enviar: 'Enviar', enviando: 'Enviando…',
+    pt: { nome: 'Seu nome', email: 'Seu e-mail (opcional)', msg: 'Mensagem', enviar: 'Enviar mensagem', enviando: 'Enviando…',
           ok: 'Mensagem enviada. Obrigado!', erro: 'Não foi possível enviar agora. Tente de novo em instantes.', vazia: 'Escreva a mensagem antes de enviar.' },
-    en: { nome: 'Your name', email: 'Your e-mail (optional)', msg: 'Message', enviar: 'Send', enviando: 'Sending…',
+    en: { nome: 'Your name', email: 'Your e-mail (optional)', msg: 'Message', enviar: 'Send message', enviando: 'Sending…',
           ok: 'Message sent. Thank you!', erro: 'It was not possible to send right now. Please try again shortly.', vazia: 'Please write the message before sending.' },
-    it: { nome: 'Il tuo nome', email: 'La tua e-mail (facoltativa)', msg: 'Messaggio', enviar: 'Invia', enviando: 'Invio in corso…',
+    it: { nome: 'Il tuo nome', email: 'La tua e-mail (facoltativa)', msg: 'Messaggio', enviar: 'Invia messaggio', enviando: 'Invio in corso…',
           ok: 'Messaggio inviato. Grazie!', erro: 'Non è stato possibile inviare ora. Riprova tra poco.', vazia: 'Scrivi il messaggio prima di inviarlo.' }
   }[lang] || null;
   var ENDERECO = 'https://formspree.io/f/mdezaqjk';
 
-  var CSS = '.msg-quadro{box-sizing:border-box;max-width:40rem;margin:2.2rem auto 1rem;padding:1.4rem 1.3rem 1.2rem;border:1.5px solid rgba(143,211,255,.55);border-radius:22px;background:rgba(4,12,44,.62);box-shadow:0 0 22px rgba(60,140,255,.25);text-align:left}' +
-    '.msg-quadro h2{margin:0 0 1rem;font:700 clamp(1.05rem,2.6vw,1.35rem)/1.3 Orbitron,Arial,sans-serif;letter-spacing:.04em;color:#8fd3ff;text-align:center}' +
+  var CSS = '.msg-quadro{box-sizing:border-box;max-width:40rem;margin:2.2rem auto 1rem;width:calc(100% - 2rem);padding:1.4rem 1.3rem 1.2rem;border:1.5px solid rgba(143,211,255,.55);border-radius:22px;background:rgba(4,12,44,.62);box-shadow:0 0 22px rgba(60,140,255,.25);text-align:left}' +
+    '.msg-quadro h2::before,.msg-quadro h2::after{display:none!important}.msg-quadro h2{margin:0 0 1rem;font:700 clamp(1.05rem,2.6vw,1.35rem)/1.3 Orbitron,Arial,sans-serif;letter-spacing:.04em;color:#8fd3ff;text-align:center!important;display:block;width:100%}' +
     '.msg-form{display:flex;flex-direction:column;gap:.75rem;margin:0}' +
     '.msg-form label{display:flex;flex-direction:column;gap:.3rem;font:600 .9rem/1.3 Raleway,Arial,sans-serif;color:#d6ecff}' +
     '.msg-form input,.msg-form textarea{box-sizing:border-box;width:100%;padding:.65rem .8rem;border:1px solid rgba(143,211,255,.45);border-radius:12px;background:rgba(0,4,20,.7);color:#fff;font:16px/1.4 Raleway,Arial,sans-serif}' +
@@ -33,7 +33,7 @@
     '.msg-form button[disabled]{opacity:.6;cursor:wait}' +
     '.msg-linha{display:flex;gap:.6rem;align-items:flex-end}.msg-linha label{flex:1}' +
     '.msg-estado{min-height:1.2em;margin:0;font:600 .95rem/1.4 Raleway,Arial,sans-serif;color:#f1c03b}.msg-estado.erro{color:#ffb4c4}' +
-    '.msg-rodape{max-width:60rem;margin:0 auto;padding:1.6rem 1rem 2.5rem;text-align:center}.msg-chip{margin:0 .35rem .5rem}.msg-rodape .seta{width:2.625cap;height:1.75cap;vertical-align:-0.375cap;margin-right:.45em;overflow:visible}.rodape .chip{margin:0 .35rem .5rem}' +
+    '.msg-rodape{max-width:60rem;margin:0 auto;padding:1.6rem 1rem 2.5rem;text-align:center}.msg-chip{margin:0 .35rem .5rem}a.chip[data-voltar]{font-size:200%;padding:1rem 2rem;border-width:2px}a.chip[data-voltar] .seta{width:2.625cap;height:1.75cap;vertical-align:-0.375cap;margin-right:.45em;overflow:visible}.msg-rodape .seta{width:2.625cap;height:1.75cap;vertical-align:-0.375cap;margin-right:.45em;overflow:visible}.rodape .chip{margin:0 .35rem .5rem}' +
     '.msg-form{position:relative}.msg-oculto{position:absolute!important;left:0;top:0;width:1px!important;height:1px;padding:0!important;border:0!important;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;pointer-events:none}' +
     '@media (max-width:480px){.msg-linha{flex-direction:column;align-items:stretch}.msg-form button{align-self:stretch}}';
   if (!document.getElementById('msg-estilo')) { var st = document.createElement('style'); st.id = 'msg-estilo'; st.textContent = CSS; document.head.appendChild(st); }
@@ -96,6 +96,14 @@
     var r = document.referrer;
     try { if (r && new URL(r).host === location.host && history.length > 1) { ev.preventDefault(); history.back(); } } catch (x) {}
   });
+  // sem para onde voltar (na própria página inicial, sem página anterior do site), o Voltar não aparece
+  (function () {
+    var r = document.referrer, doSite = false;
+    try { doSite = !!r && new URL(r).host === location.host; } catch (x) {}
+    document.querySelectorAll('a[data-voltar]').forEach(function (a) {
+      if (!doSite && new URL(a.href, location.href).pathname === location.pathname) a.hidden = true;
+    });
+  })();
   window.SenaMsg = { liga: liga, cria: cria, textos: T };
   function inicia() { document.querySelectorAll('form.msg-form').forEach(liga); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
