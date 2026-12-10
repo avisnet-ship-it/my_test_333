@@ -43,6 +43,7 @@ cec/ | Starry Sky in Canvas
 cmp/ | Complete Cosmos: stars + comets + galactic bubbles
 cri/ | O Cristo Cósmico (pt) with stars and comets ×7, without bubbles
 cri-en/ | The Cosmic Christ (en), the same
+rev131/ | Proposal: the 3D gold frame on the About pages. The 22 pages of the two websites, with the new frame of the author's photo on the 3 About pages ("Sobre o autor", "About the author" and "Chi è l'autore"): a gold ring with an S profile (a concave rise, a convex plateau, a concave descent; nothing straight), with studio light computed pixel by pixel, in the same place and with the same width as the previous frame. Approved by the author on 2026-12-09 and live since rev.131, still in v5.0.0.
 rev123/ | Proposal: the About the author link below Sena JG, on every page. The 22 pages of the two websites, all with the link to the About page ("Sobre o autor", "About the author" and "Chi è l'autore"), in the empty space below "Sena JG", without pushing anything. On the home page and on Everyday (Cotidiano), the website's golden chip, below the title; on the book, trailer and About pages, the bottom line of the "Sena JG" block, in the style of the contact line. On the phone, on the home page and on Everyday, the chip is centered below the title, and the rest moves down by its height.
 rev121/ | Proposal: the About page, with the music. The 22 pages of the two websites, with three new ones: "Sobre o autor" (senajg.com.br/sobre/), "About the author" (senajg.com/about/) and "Chi è l'autore" (senajg.com/chi-sono/). On each one, the author's text in the page's language, the round photo with the golden frame and the music "Jesu, Joy of Man's Desiring" (Bach, BWV 147), in a public-domain recording, with the gold disc to play and pause and the timeline, which also leads to any point of the music. The music tries to play when the page opens; if the browser refuses the sound, it starts on the first click, tap or key on the page.
 rev117/ | Proposal: the watch page of each trailer, the theater. The 19 pages of the two websites, with two new ones: the watch page of the trailer of *O Cristo Cósmico*, in Portuguese, and that of *The Cosmic Christ*, in English. On each one, the YouTube player loads with the page, at the largest size that fits the screen, inside a gold frame with the light of the book cover, and starts playing as soon as the browser allows it; below it, the Amazon buttons. On the page of each book, the trailer cover stays as it is and leads to the watch page. This is what Google asks for to index the video ("A watch page's main purpose is to show users a single video.").
@@ -97,7 +98,7 @@ How the lab works
 Version
 -------
 
-1. This lab follows version v4.14.0 (SenaJG-rev.128) of the website, of 2026-12-09.
+1. This lab follows version v5.0.0 (SenaJG-rev.131) of the website, of 2026-12-09.
 2. The version process (tags, branches and Releases) is in VERSIONING.md, in the project's private repository, avisnet-ship-it/privado.
 3. The AI agent files here remind the agents to read it before acting.
 
