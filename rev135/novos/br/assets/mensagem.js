@@ -33,7 +33,8 @@
     '.msg-form button[disabled]{opacity:.6;cursor:wait}' +
     '.msg-linha{display:flex;gap:.6rem;align-items:flex-end}.msg-linha label{flex:1}' +
     '.msg-estado{min-height:1.2em;margin:0;font:600 .95rem/1.4 Raleway,Arial,sans-serif;color:#f1c03b}.msg-estado.erro{color:#ffb4c4}' +
-    '.msg-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '.msg-rodape{max-width:60rem;margin:0 auto;padding:1.6rem 1rem 2.5rem;text-align:center}.msg-chip{margin:0 .35rem .5rem}.msg-rodape .seta{width:2.625cap;height:1.75cap;vertical-align:-0.375cap;margin-right:.45em;overflow:visible}.rodape .chip{margin:0 .35rem .5rem}' +
+    '.msg-form{position:relative}.msg-oculto{position:absolute!important;left:0;top:0;width:1px!important;height:1px;padding:0!important;border:0!important;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;pointer-events:none}' +
     '@media (max-width:480px){.msg-linha{flex-direction:column;align-items:stretch}.msg-form button{align-self:stretch}}';
   if (!document.getElementById('msg-estilo')) { var st = document.createElement('style'); st.id = 'msg-estilo'; st.textContent = CSS; document.head.appendChild(st); }
 
@@ -54,7 +55,8 @@
         String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0') + ':' + String(agora.getSeconds()).padStart(2, '0');
       var off = -agora.getTimezoneOffset(), sinal = off >= 0 ? '+' : '−';
       off = Math.abs(off);
-      dados.append('origem_pagina', location.href);
+      var nome = document.title.replace(/^Sena JG — /, '').replace(/ — Sena JG$/, '');
+      dados.append('origem_pagina', location.href + (nome ? ' (' + nome + ')' : ''));   // o endereço e, entre parênteses, o nome da página
       dados.append('origem_data_hora', dh + ' (UTC' + sinal + Math.floor(off / 60) + (off % 60 ? ':' + String(off % 60).padStart(2, '0') : '') + (fuso ? ', ' + fuso : '') + ')');
       dados.append('origem_idioma', (navigator.languages && navigator.languages.length ? navigator.languages.join(', ') : navigator.language) || '');
       dados.append('origem_navegador_e_sistema', navigator.userAgent || '');
@@ -76,7 +78,7 @@
   function cria(variante, origem) {
     var f = document.createElement('form');
     f.className = 'msg-form'; f.action = ENDERECO; f.method = 'POST'; f.dataset.variante = variante;
-    var h = '<input type="hidden" name="origem" value="">';
+    var h = '<input type="hidden" name="origem" value=""><input type="text" name="_gotcha" class="msg-oculto" tabindex="-1" autocomplete="off" aria-hidden="true">';
     if (variante === 'completo') h += '<label>' + T.nome + '<input type="text" name="nome" autocomplete="name" maxlength="120"></label>';
     var em = '<label>' + T.email + '<input type="email" name="email" autocomplete="email" maxlength="200"></label>';
     if (variante === 'completo') h += em;
@@ -88,6 +90,12 @@
     liga(f); return f;
   }
 
+  // o Voltar do rodapé: volta à página anterior, se ela é do próprio site; senão, vai à inicial (o href)
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-voltar]'); if (!a) return;
+    var r = document.referrer;
+    try { if (r && new URL(r).host === location.host && history.length > 1) { ev.preventDefault(); history.back(); } } catch (x) {}
+  });
   window.SenaMsg = { liga: liga, cria: cria, textos: T };
   function inicia() { document.querySelectorAll('form.msg-form').forEach(liga); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
