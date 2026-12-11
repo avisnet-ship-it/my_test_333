@@ -519,7 +519,9 @@
     .vs-botao:hover, .vs-botao:focus-visible { background: rgba(40, 100, 230, 0.7); outline: none; box-shadow: 0 0 14px #8fd3ff; }
     .vs-frente.com-msg .vs-lema, .vs-frente.com-msg .vs-contato { display: none; }
     .vs-form { width: min(100%, 30rem); text-align: left; text-shadow: none; }
-    .vs-frente.com-msg .vs-credito { position: static; margin-top: 0.4rem; }   /* com o formulário aberto, o crédito desce e não encavala com a resposta */
+    .vs-frente.com-msg { gap: 0.5rem; }
+    .vs-frente.com-msg .vs-credito { position: static; margin-top: -0.2rem; }   /* o crédito logo abaixo dos botões, sem criar barra de rolagem (o autor, 11/12/2026) */
+    .vs-frente.com-msg .vs-form .msg-estado:empty { display: none; }   /* com o formulário aberto, o crédito desce e não encavala com a resposta */
     .vs-frente.com-msg .vs-form .msg-estado { text-align: center; }
     .vs-frente:not(.com-msg) .vs-form { display: none; }   /* ao Cancelar, o formulário sai de vez e a janela volta como era */
     .vs-frente.com-msg .vs-botoes { display: none; }   /* com o formulário aberto, o OK some: o Cancelar já volta à janela (o autor, 11/12/2026) */
