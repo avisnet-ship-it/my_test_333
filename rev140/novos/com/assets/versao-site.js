@@ -87,7 +87,9 @@
     // a metamorfose: a caixa nasce do tamanho e do lugar da pílula e caminha até o centro, crescendo até 90% da tela
     var W = vw * 0.9, H = vh * 0.9, L = vw * 0.05, Tp = vh * 0.05;
     var de = { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: (r.height / 2) + 'px' };
-    var ate = { left: L + 'px', top: Tp + 'px', width: W + 'px', height: H + 'px', borderRadius: Math.min(48, H * 0.08) + 'px' };
+    // em vw e vh: com o zoom do navegador (Ctrl + e Ctrl −) ou a janela mudando de tamanho, a caixa se recalcula e continua
+    // centralizada, com 90% da tela (o autor, 11/12/2026)
+    var ate = { left: '5vw', top: '5vh', width: '90vw', height: '90vh', borderRadius: 'min(48px, 7.2vh)' };
     Object.assign(caixa.style, ate);
     var anims = [
       caixa.animate([de, ate], { duration: DUR, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }),
@@ -128,7 +130,8 @@
       var r2 = pilula.getBoundingClientRect();
       var volta = { left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderRadius: (r2.height / 2) + 'px' };
       anims.forEach(function (x) { x.cancel(); });
-      var agora = { left: caixa.style.left, top: caixa.style.top, width: caixa.style.width, height: caixa.style.height, borderRadius: caixa.style.borderRadius };
+      var rc = caixa.getBoundingClientRect();
+      var agora = { left: rc.left + 'px', top: rc.top + 'px', width: rc.width + 'px', height: rc.height + 'px', borderRadius: getComputedStyle(caixa).borderTopLeftRadius };
       var a1 = caixa.animate([agora, volta], { duration: DUR, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
       fundo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR, fill: 'forwards' });
       frente.animate([{ opacity: 1 }, { opacity: 0, offset: 0.45 }, { opacity: 0 }], { duration: DUR, fill: 'forwards' });
