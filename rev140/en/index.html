@@ -307,6 +307,7 @@
     .vs-form { width: min(100%, 30rem); text-align: left; text-shadow: none; }
     .vs-frente.com-msg .vs-credito { position: static; margin-top: 0.4rem; }   /* com o formulário aberto, o crédito desce e não encavala com a resposta */
     .vs-frente.com-msg .vs-form .msg-estado { text-align: center; }
+    .vs-frente:not(.com-msg) .vs-form { display: none; }   /* ao Cancelar, o formulário sai de vez e a janela volta como era */
     .vs-frente.com-msg .vs-botoes { display: none; }   /* com o formulário aberto, o OK some: o Cancelar já volta à janela (o autor, 11/12/2026) */
     .vs-credito { position: absolute; bottom: 0.6rem; left: 0; right: 0; margin: 0; padding: 0 1.2rem; line-height: 1.3; font: 0.7rem Raleway, Arial, sans-serif; opacity: 0.7; }
   </style>

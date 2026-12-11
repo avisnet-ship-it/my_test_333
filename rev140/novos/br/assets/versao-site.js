@@ -68,7 +68,7 @@
       bm.addEventListener('click', function () {
         if (!frente.querySelector('.msg-form')) {
           var fm = window.SenaMsg.cria('completo', 'janela da versão – ' + location.hostname + location.pathname, function () {
-            frente.classList.remove('com-msg'); bm.hidden = false; bm.focus({ preventScroll: true });   // Cancelar: volta à janela
+            frente.classList.remove('com-msg'); frente.scrollTop = 0; bm.hidden = false; bm.focus({ preventScroll: true });   // Cancelar: volta à janela, do começo
           });
           fm.classList.add('vs-form'); frente.insertBefore(fm, bot);
         }
