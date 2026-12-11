@@ -111,7 +111,11 @@
     var quica = Quica(jgs, caixa);
     jgs.play && jgs.play().catch(function () {});
 
-    function tecla(e) { if (e.key === 'Escape') { e.preventDefault(); fecha(); } else if (e.key === 'Tab') prende(e); }
+    function tecla(e) {
+      if (e.key === 'Escape') {   // com o formulário aberto, o ESC só volta à janela, como o Cancelar (o autor, 11/12/2026)
+        e.preventDefault(); var cx = frente.classList.contains('com-msg') && frente.querySelector('.msg-cancelar');
+        if (cx) cx.click(); else fecha();
+      } else if (e.key === 'Tab') prende(e); }
     function prende(e) {
       var f = jan.querySelectorAll('a[href], button'); if (!f.length) return;
       var pri = f[0], ult = f[f.length - 1];
