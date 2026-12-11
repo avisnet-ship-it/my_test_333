@@ -20,9 +20,9 @@
   var cfg = eu ? eu.dataset : {};
   var lang = (document.documentElement.lang || 'pt').slice(0, 2);
   var T = {
-    pt: { lema: 'Tecnologia em favor da compreensão da filosofia e vivência da espiritualidade para um novo milênio', contato: 'Mantenha contato', msg: 'Mensagem', ok: 'OK', abrir: 'Abrir a janela da versão do site', fechar: 'Fechar', musica: 'Música: Erik Satie, Gymnopédie n.º 1 (CC0, via Wikimedia Commons)' },
-    en: { lema: 'Technology in favor of understanding the philosophy and living the spirituality of a new millennium', contato: 'Keep in touch', msg: 'Message', ok: 'OK', abrir: 'Open the website version window', fechar: 'Close', musica: 'Music: Erik Satie, Gymnopédie No. 1 (CC0, via Wikimedia Commons)' },
-    it: { lema: 'Tecnologia a favore della comprensione della filosofia e del vissuto della spiritualità per un nuovo millennio', contato: 'Restiamo in contatto', msg: 'Messaggio', ok: 'OK', abrir: 'Apri la finestra della versione del sito', fechar: 'Chiudi', musica: 'Musica: Erik Satie, Gymnopédie n. 1 (CC0, via Wikimedia Commons)' }
+    pt: { lema: 'Tecnologia em favor da compreensão da filosofia e vivência da espiritualidade para um novo milênio', contato: 'Mantenha contato', msg: 'Mensagem', ok: 'OK', abrir: 'Abrir a janela da versão do site', fechar: 'Fechar', voltar: 'Voltar', musica: 'Música: Erik Satie, Gymnopédie n.º 1 (CC0, via Wikimedia Commons)' },
+    en: { lema: 'Technology in favor of understanding the philosophy and living the spirituality of a new millennium', contato: 'Keep in touch', msg: 'Message', ok: 'OK', abrir: 'Open the website version window', fechar: 'Close', voltar: 'Back', musica: 'Music: Erik Satie, Gymnopédie No. 1 (CC0, via Wikimedia Commons)' },
+    it: { lema: 'Tecnologia a favore della comprensione della filosofia e del vissuto della spiritualità per un nuovo millennio', contato: 'Restiamo in contatto', msg: 'Messaggio', ok: 'OK', abrir: 'Apri la finestra della versione del sito', fechar: 'Chiudi', voltar: 'Indietro', musica: 'Musica: Erik Satie, Gymnopédie n. 1 (CC0, via Wikimedia Commons)' }
   }[lang] || null;
   if (!T) T = { lema: '', contato: '', msg: '', ok: 'OK', abrir: '', fechar: '', musica: '' };
 
@@ -126,7 +126,16 @@
     }
     document.addEventListener('keydown', tecla, true);
     bok.addEventListener('click', fecha);
-    bx.addEventListener('click', fecha);
+    // com o formulário aberto, o x vira o ícone de voltar e faz o mesmo que o ESC e o Cancelar (o autor, 11/12/2026)
+    function atualizaX() {
+      var m = frente.classList.contains('com-msg');
+      bx.textContent = m ? '\u2190' : '\u00d7'; bx.setAttribute('aria-label', m ? T.voltar : T.fechar); bx.title = m ? T.voltar : T.fechar;
+    }
+    new MutationObserver(atualizaX).observe(frente, { attributes: true, attributeFilter: ['class'] });
+    bx.addEventListener('click', function () {
+      var cx = frente.classList.contains('com-msg') && frente.querySelector('.msg-cancelar');
+      if (cx) cx.click(); else fecha();
+    });
     fundo.addEventListener('click', fecha);
     setTimeout(function () { bok.focus({ preventScroll: true }); }, DUR);
 
