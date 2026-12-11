@@ -528,6 +528,9 @@
     .vs-frente:not(.com-msg) .vs-form { display: none; }   /* ao Cancelar, o formulário sai de vez e a janela volta como era */
     .vs-frente.com-msg .vs-botoes { display: none; }   /* com o formulário aberto, o OK some: o Cancelar já volta à janela (o autor, 11/12/2026) */
     .vs-frente > :first-child { margin-top: auto; } .vs-frente > :last-child { margin-bottom: auto; }   /* centralizado, e ao rolar o topo (Sena JG) não fica cortado */
+    .vs-fechar { position: absolute; top: 0.7rem; right: 0.9rem; z-index: 5; width: 2.4rem; height: 2.4rem; border: 1.5px solid rgba(143, 211, 255, 0.7);
+      border-radius: 50%; background: rgba(4, 12, 44, 0.65); color: #e8f2ff; font: 400 1.6rem/1 Arial, sans-serif; cursor: pointer; padding: 0; }
+    .vs-fechar:hover, .vs-fechar:focus-visible { background: rgba(40, 100, 230, 0.8); box-shadow: 0 0 12px #8fd3ff; outline: none; }
     .vs-credito { position: static; margin: 0; padding: 0 1.2rem; line-height: 1.3; font: 0.7rem Raleway, Arial, sans-serif; opacity: 0.7; }
   </style>
 </head>
