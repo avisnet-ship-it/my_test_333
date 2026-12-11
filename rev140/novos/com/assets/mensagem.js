@@ -30,7 +30,7 @@
     '.msg-form input:focus,.msg-form textarea:focus{outline:none;border-color:#8fd3ff;box-shadow:0 0 10px rgba(143,211,255,.6)}' +
     '.msg-form button{align-self:flex-end;min-width:7rem;padding:.6em 1.5em;border:1.5px solid #8fd3ff;border-radius:999px;background:rgba(10,40,120,.75);color:#e8f2ff;font:700 .95rem Orbitron,Arial,sans-serif;letter-spacing:.08em;cursor:pointer}' +
     '.msg-form button:hover,.msg-form button:focus-visible{background:rgba(40,100,230,.85);outline:none;box-shadow:0 0 14px #8fd3ff}' +
-    '.msg-botoes{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap}.msg-botoes button{align-self:auto}.msg-form button.msg-cancelar{background:rgba(255,255,255,.06)}' +
+    '.msg-botoes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%;max-width:30rem;margin:0 auto}.msg-botoes button{align-self:auto;width:100%;min-width:0}.msg-form button.msg-cancelar{background:rgba(255,255,255,.06)}' +
     '.msg-form button[disabled]{opacity:.6;cursor:wait}' +
     '.msg-linha{display:flex;gap:.6rem;align-items:flex-end}.msg-linha label{flex:1}' +
     '.msg-estado{min-height:1.2em;margin:0;font:600 .95rem/1.4 Raleway,Arial,sans-serif;color:#f1c03b}.msg-estado.erro{color:#ffb4c4}' +
