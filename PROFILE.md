@@ -32,11 +32,10 @@ IT (Information Technology) Analyst at a federal public company, hired through a
 2. Has dedicated a lifetime to this work.
 3. Can build web portals for future clients.
 
-## 4. The visionary author (only for the agreed places)
+## 4. The visionary author
 
 1. Sena JG is an inventor, a philosopher and a visionary author.
 2. Foresees discoveries (even physical ones) and inventions, before they even happen.
 3. Stated things before they were discovered or made public.
 4. Described, decades in advance, much that was only later discovered, invented or conjectured.
 5. Writes on Science, Philosophy and the Arts.
-6. This text is true, but less professional. So it stays only in the agreed places, so that it does not undermine the credibility of readers who look at the IT credentials.
