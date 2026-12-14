@@ -80,7 +80,7 @@
     frente.appendChild(bot);
     if (cfg.musica) frente.appendChild(el('p', 'vs-credito', T.musica));
     caixa.appendChild(ceu); caixa.appendChild(jgs); caixa.appendChild(parado); caixa.appendChild(tela); caixa.appendChild(frente);
-    // o x no canto superior direito, que fecha a janela (o autor, 11/12/2026: "Deveria ter um x-zinho no canto superior direito.")
+    // o x no canto superior direito, que fecha a janela (a pedido do autor, 11/12/2026)
     var bx = el('button', 'vs-fechar', '\u00d7'); bx.type = 'button'; bx.setAttribute('aria-label', T.fechar); bx.title = T.fechar; caixa.appendChild(bx);
     jan.appendChild(fundo); jan.appendChild(caixa);
     document.body.appendChild(jan);
