@@ -96,9 +96,8 @@ How the lab works
 Version
 -------
 
-1. This lab follows version v5.2.12 (SenaJG-rev.157) of the website, of 2026-12-14.
+1. This lab follows version v5.2.13 (SenaJG-rev.158) of the website, of 2026-12-14.
 2. The version process (tags, branches and Releases) is in VERSIONING.md, in the project's private repository, avisnet-ship-it/privado.
-3. The AI agent files here remind the agents to read it before acting.
 
 Files
 -----
@@ -111,9 +110,8 @@ Files
    4. The Portuguese version: LEIAME.md (/LEIAME.md), LEIAME.txt (/LEIAME.txt) and LEIAME.html (/LEIAME.html).
    5. The names follow the market standard: README.<language>.md, with the BCP 47 language code, without the region.
    6. Every file is in UTF-8.
-3. The AI agent files, with the instructions for the agents, pointing to the private repository, each one with its .txt and its .html: AGENTS.md, the main one, and its identical copies CLAUDE.md, GEMINI.md and .github/copilot-instructions.md; the continuation, AGENTS.continuation.md; and the mirrors in Portuguese, AGENTS-PORTUGUESE.md, CLAUDE-PORTUGUESE.md, GEMINI-PORTUGUESE.md, .github/copilot-instructions-portuguese.md and AGENTS-PORTUGUESE.continuation.md.
-4. The author's profile: PROFILE.md (English) and PORTFÓLIO-(PROFILE).md (Portuguese), each with the .txt and the .html, without indexing, like every page of the lab.
-5. CNAME: the lab's domain (lab.senajg.com.br).
-6. index.html: the home page, the menu with the links to the tests.
+3. The author's profile: PROFILE.md (English) and PORTFÓLIO-(PROFILE).md (Portuguese), each with the .txt and the .html, without indexing, like every page of the lab.
+4. CNAME: the lab's domain (lab.senajg.com.br).
+5. index.html: the home page, the menu with the links to the tests.
 
 English · Português (/LEIAME.md)
