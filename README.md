@@ -97,7 +97,7 @@ The four repositories, in the official order:
 
 ## Version
 
-1. This lab follows version **v5.2.7** (SenaJG-rev.149) of the website, of 2026-12-13.
+1. This lab follows version **v5.2.8** (SenaJG-rev.151) of the website, of 2026-12-13.
 2. The version process (tags, branches and Releases) is in `VERSIONING.md`, in the project's private repository, `avisnet-ship-it/privado`.
 3. The AI agent files here remind the agents to read it before acting.
 
