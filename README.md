@@ -95,7 +95,7 @@ The four repositories, in the official order:
 
 ## Version
 
-1. This lab follows version **v5.2.13** (SenaJG-rev.158) of the website, of 2026-12-14.
+1. This lab follows version **v5.2.14** (SenaJG-rev.159) of the website, of 2026-12-14.
 2. The version process (tags, branches and Releases) is in `VERSIONING.md`, in the project's private repository, `avisnet-ship-it/privado`.
 
 ## Files
