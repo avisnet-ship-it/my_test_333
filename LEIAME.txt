@@ -96,7 +96,7 @@ Como funciona o laboratório
 Versão
 ------
 
-1. Este laboratório acompanha a versão v5.2.14 (SenaJG-rev.159) do site, de 14/12/2026.
+1. Este laboratório acompanha a versão v5.2.15 (SenaJG-rev.160) do site, de 14/12/2026.
 2. O processo de versão (tags, branches e Releases) está no VERSIONING.md do repositório privado do projeto, avisnet-ship-it/privado.
 
 Arquivos
